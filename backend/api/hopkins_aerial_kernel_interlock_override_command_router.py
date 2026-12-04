@@ -38,3 +38,6 @@ class SumOfCoherentSystemsState(str, Enum):
     INTERLOCK_SCRAM_LATCHED = "INTERLOCK_SCRAM_LATCHED"
 
 
+@dataclass(frozen=True)
+class SumOfCoherentSystemsFrame:
+    frame_id: str
