@@ -43,3 +43,15 @@ class CurvilinearMaskPolygonFrame:
     frame_id: str
     facility_node: str
     timestamp_ms: int
+    gradient_step_nm: float
+    mrc_curvature_penalty: float
+    conversion_eff_pct: float
+    acid_diffusion_len_nm: float
+    harmonic_distortion_ratio: float
+    ambient_stress_factor: float
+    redundant_channel_ok: bool = True
+
+    def validate_physical_bounds(self) -> Tuple[bool, List[str]]:
+        violations: List[str] = []
+        if self.timestamp_ms <= 0:
+            violations.append("timestamp_ms_must_be_positive")
