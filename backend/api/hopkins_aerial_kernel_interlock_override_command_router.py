@@ -55,3 +55,7 @@ class SumOfCoherentSystemsFrame:
         violations: List[str] = []
         if self.timestamp_ms <= 0:
             violations.append("timestamp_ms_must_be_positive")
+        if math.isnan(self.tcc_eigenvalue_weight) or math.isinf(self.tcc_eigenvalue_weight):
+            violations.append("tcc_eigenvalue_weight_non_finite")
+        if math.isnan(self.anamorphic_mag_ratio) or math.isinf(self.anamorphic_mag_ratio):
+            violations.append("anamorphic_mag_ratio_non_finite")
