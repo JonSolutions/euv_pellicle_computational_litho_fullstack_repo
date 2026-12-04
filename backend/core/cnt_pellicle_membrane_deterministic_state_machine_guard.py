@@ -32,3 +32,19 @@ NOMINAL_TOLERANCE_B: float = 0.000200
 class CarbonNanotubePellicleState(str, Enum):
     COLD_STANDBY = "COLD_STANDBY"
     PRE_START_VERIFICATION = "PRE_START_VERIFICATION"
+    CLOSED_LOOP_ACTIVE = "CLOSED_LOOP_ACTIVE"
+    HIGH_GRADIENT_DAMPING = "HIGH_GRADIENT_DAMPING"
+    DEGRADED_FALLBACK = "DEGRADED_FALLBACK"
+    INTERLOCK_SCRAM_LATCHED = "INTERLOCK_SCRAM_LATCHED"
+
+
+@dataclass(frozen=True)
+class CarbonNanotubePellicleFrame:
+    frame_id: str
+    facility_node: str
+    timestamp_ms: int
+    peak_membrane_kelvin: float
+    euv_transmittance_pct: float
+    line_width_roughness_nm: float
+    buried_pit_phase_rad: float
+    harmonic_distortion_ratio: float
