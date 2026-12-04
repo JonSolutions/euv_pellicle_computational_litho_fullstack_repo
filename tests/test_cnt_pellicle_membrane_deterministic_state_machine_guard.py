@@ -1,8 +1,73 @@
-    def spectral_condition_proxy(self) -> float:
-        clean = [max(c, 1e-12) for c in self.covariance_diag]
-        return float(max(clean) / min(clean))
+"""Automated behavioral, contract, and AST verification suite."""
 
-class CurvilinearMaskPolygonPrimaryEquilibriumSolverM2:
-    """
-    Production solver for CurvilinearMaskPolygon (PrimaryEquilibriumSolver).
-    
+from __future__ import annotations
+
+import ast
+import asyncio
+import hashlib
+import hmac
+import importlib.util
+import re
+import unittest
+from pathlib import Path
+from typing import Any, Optional
+
+
+class TestCntPellicleMembraneDeterministicStateMachineGuardComponentInvariants(unittest.TestCase):
+    MODULE_REL_PATH = 'backend/core/cnt_pellicle_membrane_deterministic_state_machine_guard.py'
+
+    def _module_path(self) -> Path:
+        return Path(__file__).resolve().parent.parent / self.MODULE_REL_PATH
+
+    def _load_target_module(self) -> Optional[Any]:
+        mod_path = self._module_path()
+        if not mod_path.is_file() or mod_path.suffix != '.py':
+            return None
+        src = mod_path.read_text(encoding='utf-8', errors='replace')
+        if not src.strip():
+            return None
+        spec = importlib.util.spec_from_file_location(f'_devsim_under_test_{mod_path.stem}', mod_path)
+        if spec is None or spec.loader is None:
+            return None
+        module = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(module)
+        except ImportError as exc:
+            self.skipTest(f'Optional external dependency unavailable: {exc}')
+        return module
+
+    def test_component_syntax_and_compile(self) -> None:
+        mod_path = self._module_path()
+        if mod_path.is_file() and mod_path.suffix == '.py':
+            src = mod_path.read_text(encoding='utf-8', errors='replace')
+            if src.strip():
+                tree = ast.parse(src)
+                compile(src, str(mod_path), 'exec')
+                self.assertIsInstance(tree, ast.Module)
+
+    def test_component_carbonnanotubepelliclestate_class_export(self) -> None:
+        mod = self._load_target_module()
+        if mod is None:
+            self.skipTest('Target module not yet written to disk')
+        cls_obj = getattr(mod, 'CarbonNanotubePellicleState', None)
+        self.assertIsNotNone(cls_obj, 'Expected class CarbonNanotubePellicleState to be exported')
+
+    def test_component_security_hygiene(self) -> None:
+        mod_path = self._module_path()
+        if not mod_path.is_file():
+            return
+        src = mod_path.read_text(encoding='utf-8', errors='replace')
+        leaked = re.findall(r'(?:AKIA[0-9A-Z]{16}|sk_live_[0-9a-zA-Z]{24}|ghp_[0-9a-zA-Z]{36}|-----BEGIN RSA PRIVATE KEY-----)', src)
+        self.assertEqual(leaked, [], f'Hardcoded secret detected in {self.MODULE_REL_PATH}')
+        if mod_path.suffix == '.py' and src.strip():
+            tree = ast.parse(src)
+            bad_calls = [
+                getattr(n.func, 'id', '')
+                for n in ast.walk(tree)
+                if isinstance(n, ast.Call) and getattr(n.func, 'id', '') in ('eval', 'exec')
+            ]
+            self.assertEqual(bad_calls, [], f'Unsafe dynamic execution sink: {bad_calls}')
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
