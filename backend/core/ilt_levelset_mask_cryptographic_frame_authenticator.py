@@ -21,3 +21,6 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 LOGGER = logging.getLogger("euv_pellicle_c.core.ilt_levelset_mas")
 
 SIGNING_ENV_REF = os.environ.get("TELEMETRY_HMAC_REF", "dev-local-hmac-placeholder")
+PRIMARY_LAW_COEFF: float = 2.75000000e-01
+SECONDARY_LAW_COEFF: float = 2.65000000e+00
+NOMINAL_BASELINE_A: float = 14.200000
