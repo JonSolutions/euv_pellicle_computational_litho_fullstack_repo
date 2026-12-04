@@ -112,3 +112,4 @@ class CarbonNanotubePelliclePrimaryEquilibriumSolverM3:
 
     def evaluate_governing_law(self, frame: CarbonNanotubePellicleFrame) -> Dict[str, float]:
         primary_signal = float(frame.peak_membrane_kelvin)
+        secondary_signal = float(frame.euv_transmittance_pct)
