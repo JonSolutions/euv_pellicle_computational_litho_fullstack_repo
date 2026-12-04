@@ -41,3 +41,7 @@ class InverseAssistFeatureBarState(str, Enum):
 @dataclass(frozen=True)
 class InverseAssistFeatureBarFrame:
     frame_id: str
+    facility_node: str
+    timestamp_ms: int
+    sraf_printing_margin: float
+    nils_log_slope: float
