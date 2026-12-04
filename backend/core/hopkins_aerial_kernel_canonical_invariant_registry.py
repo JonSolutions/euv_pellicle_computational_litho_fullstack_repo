@@ -12,3 +12,13 @@ import hmac
 import logging
 import math
 import os
+import statistics
+import time
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+
+LOGGER = logging.getLogger("euv_pellicle_c.core.hopkins_aerial_k")
+
+SIGNING_ENV_REF = os.environ.get("TELEMETRY_HMAC_REF", "dev-local-hmac-placeholder")
+PRIMARY_LAW_COEFF: float = 1.35000000e+01
