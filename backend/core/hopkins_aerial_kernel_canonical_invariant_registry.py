@@ -22,3 +22,4 @@ LOGGER = logging.getLogger("euv_pellicle_c.core.hopkins_aerial_k")
 
 SIGNING_ENV_REF = os.environ.get("TELEMETRY_HMAC_REF", "dev-local-hmac-placeholder")
 PRIMARY_LAW_COEFF: float = 1.35000000e+01
+SECONDARY_LAW_COEFF: float = 5.67037000e-08
