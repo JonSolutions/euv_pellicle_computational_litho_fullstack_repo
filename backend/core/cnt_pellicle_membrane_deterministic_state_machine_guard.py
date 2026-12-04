@@ -100,3 +100,15 @@ class CarbonNanotubePelliclePrimaryEquilibriumSolverM3:
         self.dt_sec: float = max(dt_sec, 1e-5)
         self.gain_alpha: float = max(min(gain_alpha, 0.995), 0.005)
         self.reference_setpoint: float = 94.600000
+        self.tolerance_band: float = 0.002500
+        self.state_vector = CarbonNanotubePellicleKalmanStateVector(
+            epoch_ms=int(time.time() * 1000),
+            state_estimate=[94.600000, 0.0, 14.190000, 1.0],
+            covariance_diag=[0.002500, 0.001250, 0.002000, 0.01],
+        )
+        self._telemetry_window: List[float] = []
+        self._residual_window: List[float] = []
+        self._audit_counter: int = 0
+
+    def evaluate_governing_law(self, frame: CarbonNanotubePellicleFrame) -> Dict[str, float]:
+        primary_signal = float(frame.peak_membrane_kelvin)
