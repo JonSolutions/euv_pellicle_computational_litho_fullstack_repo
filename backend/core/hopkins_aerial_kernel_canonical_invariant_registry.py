@@ -87,3 +87,13 @@ class SumOfCoherentSystemsKalmanStateVector:
 
     def spectral_condition_proxy(self) -> float:
         clean = [max(c, 1e-12) for c in self.covariance_diag]
+        return float(max(clean) / min(clean))
+
+class SumOfCoherentSystemsPrimaryEquilibriumSolverM1:
+    """
+    Production solver for SumOfCoherentSystems (PrimaryEquilibriumSolver).
+    Enforces HopkinsPartiallyCoherentImage (coeff=1.3500e+01)
+    """
+
+    def __init__(self, node_id: str, dt_sec: float = 0.005, gain_alpha: float = 0.42) -> None:
+        self.node_id: str = node_id
