@@ -108,3 +108,9 @@ class CurvilinearMaskPolygonPrimaryEquilibriumSolverM2:
         )
         self._telemetry_window: List[float] = []
         self._residual_window: List[float] = []
+        self._audit_counter: int = 0
+
+    def evaluate_governing_law(self, frame: CurvilinearMaskPolygonFrame) -> Dict[str, float]:
+        primary_signal = float(frame.gradient_step_nm)
+        secondary_signal = float(frame.mrc_curvature_penalty)
+        coupled_signal = float(frame.conversion_eff_pct)
