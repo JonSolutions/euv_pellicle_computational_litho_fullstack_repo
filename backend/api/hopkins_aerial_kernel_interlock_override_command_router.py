@@ -47,3 +47,4 @@ class SumOfCoherentSystemsFrame:
     anamorphic_mag_ratio: float
     centroid_wavelength_nm: float
     overlay_residual_nm: float
+    harmonic_distortion_ratio: float
