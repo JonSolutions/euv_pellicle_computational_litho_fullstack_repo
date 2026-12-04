@@ -38,3 +38,8 @@ class CurvilinearMaskPolygonState(str, Enum):
     INTERLOCK_SCRAM_LATCHED = "INTERLOCK_SCRAM_LATCHED"
 
 
+@dataclass(frozen=True)
+class CurvilinearMaskPolygonFrame:
+    frame_id: str
+    facility_node: str
+    timestamp_ms: int
