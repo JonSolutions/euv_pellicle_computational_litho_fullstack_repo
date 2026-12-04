@@ -59,3 +59,5 @@ class SumOfCoherentSystemsFrame:
             violations.append("tcc_eigenvalue_weight_non_finite")
         if math.isnan(self.anamorphic_mag_ratio) or math.isinf(self.anamorphic_mag_ratio):
             violations.append("anamorphic_mag_ratio_non_finite")
+        if self.harmonic_distortion_ratio < 0.0 or self.harmonic_distortion_ratio > 1.0:
+            violations.append("harmonic_distortion_out_of_unit_interval")
