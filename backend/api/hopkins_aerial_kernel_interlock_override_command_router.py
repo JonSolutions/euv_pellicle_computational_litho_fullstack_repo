@@ -48,3 +48,10 @@ class SumOfCoherentSystemsFrame:
     centroid_wavelength_nm: float
     overlay_residual_nm: float
     harmonic_distortion_ratio: float
+    ambient_stress_factor: float
+    redundant_channel_ok: bool = True
+
+    def validate_physical_bounds(self) -> Tuple[bool, List[str]]:
+        violations: List[str] = []
+        if self.timestamp_ms <= 0:
+            violations.append("timestamp_ms_must_be_positive")
