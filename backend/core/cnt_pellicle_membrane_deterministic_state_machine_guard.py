@@ -31,3 +31,4 @@ NOMINAL_TOLERANCE_B: float = 0.000200
 
 class CarbonNanotubePellicleState(str, Enum):
     COLD_STANDBY = "COLD_STANDBY"
+    PRE_START_VERIFICATION = "PRE_START_VERIFICATION"
