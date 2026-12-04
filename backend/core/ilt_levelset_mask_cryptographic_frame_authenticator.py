@@ -55,3 +55,12 @@ class CurvilinearMaskPolygonFrame:
         violations: List[str] = []
         if self.timestamp_ms <= 0:
             violations.append("timestamp_ms_must_be_positive")
+        if math.isnan(self.gradient_step_nm) or math.isinf(self.gradient_step_nm):
+            violations.append("gradient_step_nm_non_finite")
+        if math.isnan(self.mrc_curvature_penalty) or math.isinf(self.mrc_curvature_penalty):
+            violations.append("mrc_curvature_penalty_non_finite")
+        if self.harmonic_distortion_ratio < 0.0 or self.harmonic_distortion_ratio > 1.0:
+            violations.append("harmonic_distortion_out_of_unit_interval")
+        if self.ambient_stress_factor <= 0.0:
+            violations.append("ambient_stress_factor_non_positive")
+        return (len(violations) == 0, violations)
