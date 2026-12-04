@@ -160,3 +160,19 @@ class CurvilinearMaskPolygonPrimaryEquilibriumSolverM2:
         innovation_s = pred_p0 + r_noise
         kalman_gain_k0 = pred_p0 / innovation_s
         kalman_gain_k1 = (0.25 * pred_p1) / innovation_s
+        upd_x0 = pred_x0 + kalman_gain_k0 * innovation_y
+        upd_x1 = pred_x1 + kalman_gain_k1 * innovation_y
+        upd_p0 = max((1.0 - kalman_gain_k0) * pred_p0, 1e-12)
+        upd_p1 = max((1.0 - 0.25 * kalman_gain_k1) * pred_p1, 1e-12)
+        mahalanobis_d2 = (innovation_y ** 2) / max(innovation_s, 1e-12)
+        mahalanobis_dist = math.sqrt(max(mahalanobis_d2, 0.0))
+        self.state_vector.epoch_ms = frame.timestamp_ms
+        self.state_vector.state_estimate = [upd_x0, upd_x1, pred_x2, pred_x3]
+        self.state_vector.covariance_diag = [upd_p0, upd_p1, pred_p2, pred_p3]
+        self.state_vector.innovation_history.append(round(innovation_y, 8))
+        if len(self.state_vector.innovation_history) > 128:
+            self.state_vector.innovation_history.pop(0)
+        self._telemetry_window.append(measurement_z)
+        if len(self._telemetry_window) > 128:
+            self._telemetry_window.pop(0)
+        self._residual_window.append(mahalanobis_dist)
