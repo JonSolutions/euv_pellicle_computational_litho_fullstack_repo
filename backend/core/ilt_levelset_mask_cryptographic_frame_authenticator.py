@@ -82,3 +82,8 @@ class CurvilinearMaskPolygonKalmanStateVector:
     consecutive_fault_ticks: int = 0
     regime: CurvilinearMaskPolygonState = CurvilinearMaskPolygonState.COLD_STANDBY
 
+    def covariance_trace(self) -> float:
+        return float(sum(max(c, 1e-12) for c in self.covariance_diag))
+
+    def spectral_condition_proxy(self) -> float:
+        clean = [max(c, 1e-12) for c in self.covariance_diag]
