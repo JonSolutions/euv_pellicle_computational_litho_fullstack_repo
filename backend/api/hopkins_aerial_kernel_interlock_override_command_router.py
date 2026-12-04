@@ -61,3 +61,10 @@ class SumOfCoherentSystemsFrame:
             violations.append("anamorphic_mag_ratio_non_finite")
         if self.harmonic_distortion_ratio < 0.0 or self.harmonic_distortion_ratio > 1.0:
             violations.append("harmonic_distortion_out_of_unit_interval")
+        if self.ambient_stress_factor <= 0.0:
+            violations.append("ambient_stress_factor_non_positive")
+        return (len(violations) == 0, violations)
+
+    def compute_normalized_deviation(self) -> float:
+        delta_a = abs(self.tcc_eigenvalue_weight - NOMINAL_BASELINE_A) / max(NOMINAL_BASELINE_A, 1e-9)
+        delta_b = abs(self.centroid_wavelength_nm - NOMINAL_BASELINE_B) / max(NOMINAL_BASELINE_B, 1e-9)
