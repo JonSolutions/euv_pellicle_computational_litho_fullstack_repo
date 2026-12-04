@@ -41,3 +41,9 @@ class SumOfCoherentSystemsState(str, Enum):
 @dataclass(frozen=True)
 class SumOfCoherentSystemsFrame:
     frame_id: str
+    facility_node: str
+    timestamp_ms: int
+    tcc_eigenvalue_weight: float
+    anamorphic_mag_ratio: float
+    centroid_wavelength_nm: float
+    overlay_residual_nm: float
