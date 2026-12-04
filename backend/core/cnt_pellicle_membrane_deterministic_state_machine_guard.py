@@ -48,3 +48,16 @@ class CarbonNanotubePellicleFrame:
     line_width_roughness_nm: float
     buried_pit_phase_rad: float
     harmonic_distortion_ratio: float
+    ambient_stress_factor: float
+    redundant_channel_ok: bool = True
+
+    def validate_physical_bounds(self) -> Tuple[bool, List[str]]:
+        violations: List[str] = []
+        if self.timestamp_ms <= 0:
+            violations.append("timestamp_ms_must_be_positive")
+        if math.isnan(self.peak_membrane_kelvin) or math.isinf(self.peak_membrane_kelvin):
+            violations.append("peak_membrane_kelvin_non_finite")
+        if math.isnan(self.euv_transmittance_pct) or math.isinf(self.euv_transmittance_pct):
+            violations.append("euv_transmittance_pct_non_finite")
+        if self.harmonic_distortion_ratio < 0.0 or self.harmonic_distortion_ratio > 1.0:
+            violations.append("harmonic_distortion_out_of_unit_interval")
