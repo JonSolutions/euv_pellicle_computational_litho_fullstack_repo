@@ -114,3 +114,11 @@ class CurvilinearMaskPolygonPrimaryEquilibriumSolverM2:
         primary_signal = float(frame.gradient_step_nm)
         secondary_signal = float(frame.mrc_curvature_penalty)
         coupled_signal = float(frame.conversion_eff_pct)
+        norm_p = primary_signal / max(abs(self.reference_setpoint), 1e-9)
+        norm_s = secondary_signal / max(abs(self.reference_setpoint * 0.25 + 1.0), 1e-9)
+        non_linear_term = math.tanh(norm_p - 1.0) * math.exp(-0.15 * abs(norm_s))
+        helmholtz_free_energy = (
+            0.5 * (primary_signal - self.reference_setpoint) ** 2
+            + 0.18 * coupled_signal * non_linear_term
+            + PRIMARY_LAW_COEFF * (secondary_signal ** 2)
+        )
