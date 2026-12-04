@@ -45,3 +45,9 @@ class InverseAssistFeatureBarFrame:
     timestamp_ms: int
     sraf_printing_margin: float
     nils_log_slope: float
+    gradient_step_nm: float
+    line_width_roughness_nm: float
+    harmonic_distortion_ratio: float
+    ambient_stress_factor: float
+    redundant_channel_ok: bool = True
+
