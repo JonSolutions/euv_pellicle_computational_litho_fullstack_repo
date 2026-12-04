@@ -65,3 +65,6 @@ class CarbonNanotubePellicleFrame:
             violations.append("ambient_stress_factor_non_positive")
         return (len(violations) == 0, violations)
 
+    def compute_normalized_deviation(self) -> float:
+        delta_a = abs(self.peak_membrane_kelvin - NOMINAL_BASELINE_A) / max(NOMINAL_BASELINE_A, 1e-9)
+        delta_b = abs(self.line_width_roughness_nm - NOMINAL_BASELINE_B) / max(NOMINAL_BASELINE_B, 1e-9)
