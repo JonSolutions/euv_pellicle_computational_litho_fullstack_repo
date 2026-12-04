@@ -14,3 +14,22 @@ import math
 import os
 import statistics
 import time
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+
+LOGGER = logging.getLogger("euv_pellicle_c.api.subresolution_as")
+
+SIGNING_ENV_REF = os.environ.get("TELEMETRY_HMAC_REF", "dev-local-hmac-placeholder")
+PRIMARY_LAW_COEFF: float = 1.45000000e-02
+SECONDARY_LAW_COEFF: float = 1.35000000e+01
+NOMINAL_BASELINE_A: float = 2.850000
+NOMINAL_TOLERANCE_A: float = 0.001800
+NOMINAL_BASELINE_B: float = 14.200000
+NOMINAL_TOLERANCE_B: float = 0.001200
+
+
+class InverseAssistFeatureBarState(str, Enum):
+    COLD_STANDBY = "COLD_STANDBY"
+    PRE_START_VERIFICATION = "PRE_START_VERIFICATION"
+    CLOSED_LOOP_ACTIVE = "CLOSED_LOOP_ACTIVE"
