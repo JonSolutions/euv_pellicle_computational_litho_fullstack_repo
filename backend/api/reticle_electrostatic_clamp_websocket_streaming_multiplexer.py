@@ -42,3 +42,8 @@ class ULEGlassReticleChuckState(str, Enum):
 class ULEGlassReticleChuckFrame:
     frame_id: str
     facility_node: str
+    timestamp_ms: int
+    clamp_flatness_nm: float
+    slip_friction_coeff: float
+    peak_membrane_kelvin: float
+    rms_wavefront_mwaves: float
