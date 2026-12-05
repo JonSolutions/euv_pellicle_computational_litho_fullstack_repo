@@ -37,3 +37,7 @@ class ULEGlassReticleChuckState(str, Enum):
     DEGRADED_FALLBACK = "DEGRADED_FALLBACK"
     INTERLOCK_SCRAM_LATCHED = "INTERLOCK_SCRAM_LATCHED"
 
+
+@dataclass(frozen=True)
+class ULEGlassReticleChuckFrame:
+    frame_id: str
