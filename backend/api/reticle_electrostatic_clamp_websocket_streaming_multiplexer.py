@@ -48,3 +48,12 @@ class ULEGlassReticleChuckFrame:
     peak_membrane_kelvin: float
     rms_wavefront_mwaves: float
     harmonic_distortion_ratio: float
+    ambient_stress_factor: float
+    redundant_channel_ok: bool = True
+
+    def validate_physical_bounds(self) -> Tuple[bool, List[str]]:
+        violations: List[str] = []
+        if self.timestamp_ms <= 0:
+            violations.append("timestamp_ms_must_be_positive")
+        if math.isnan(self.clamp_flatness_nm) or math.isinf(self.clamp_flatness_nm):
+            violations.append("clamp_flatness_nm_non_finite")
