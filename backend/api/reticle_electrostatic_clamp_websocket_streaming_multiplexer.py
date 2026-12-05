@@ -101,3 +101,11 @@ class ULEGlassReticleChuckPrimaryEquilibriumSolverM12:
         self.gain_alpha: float = max(min(gain_alpha, 0.995), 0.005)
         self.reference_setpoint: float = 19.500000
         self.tolerance_band: float = 0.001100
+        self.state_vector = ULEGlassReticleChuckKalmanStateVector(
+            epoch_ms=int(time.time() * 1000),
+            state_estimate=[19.500000, 0.0, 2.925000, 1.0],
+            covariance_diag=[0.001100, 0.000550, 0.000880, 0.01],
+        )
+        self._telemetry_window: List[float] = []
+        self._residual_window: List[float] = []
+        self._audit_counter: int = 0
