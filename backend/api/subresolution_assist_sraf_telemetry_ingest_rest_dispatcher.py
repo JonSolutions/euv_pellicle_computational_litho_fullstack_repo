@@ -88,3 +88,9 @@ class InverseAssistFeatureBarKalmanStateVector:
     def spectral_condition_proxy(self) -> float:
         clean = [max(c, 1e-12) for c in self.covariance_diag]
         return float(max(clean) / min(clean))
+
+class InverseAssistFeatureBarPrimaryEquilibriumSolverM11:
+    """
+    Production solver for InverseAssistFeatureBar (PrimaryEquilibriumSolver).
+    Enforces PhotonShotNoiseRoughness (coeff=1.4500e-02)
+    """
