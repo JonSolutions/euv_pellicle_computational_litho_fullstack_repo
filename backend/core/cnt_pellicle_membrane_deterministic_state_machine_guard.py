@@ -235,3 +235,11 @@ class CarbonNanotubePelliclePrimaryEquilibriumSolverM3:
         lyap = math.log(max(allan_var / max(self.tolerance_band ** 2, 1e-12), 1e-6)) * 0.05
         return {
             "window_mean": round(mean_val, 7),
+            "window_sigma": round(sigma_val, 7),
+            "allan_variance_proxy": round(allan_var, 8),
+            "crest_factor": round(crest, 6),
+            "lyapunov_exponent_est": round(lyap, 6),
+        }
+
+    def synthesize_control_actuation_command(self, target_override: float = -1.0) -> Dict[str, Any]:
+        setpoint = target_override if target_override > 0.0 else self.reference_setpoint
