@@ -51,3 +51,13 @@ class InverseAssistFeatureBarFrame:
     ambient_stress_factor: float
     redundant_channel_ok: bool = True
 
+    def validate_physical_bounds(self) -> Tuple[bool, List[str]]:
+        violations: List[str] = []
+        if self.timestamp_ms <= 0:
+            violations.append("timestamp_ms_must_be_positive")
+        if math.isnan(self.sraf_printing_margin) or math.isinf(self.sraf_printing_margin):
+            violations.append("sraf_printing_margin_non_finite")
+        if math.isnan(self.nils_log_slope) or math.isinf(self.nils_log_slope):
+            violations.append("nils_log_slope_non_finite")
+        if self.harmonic_distortion_ratio < 0.0 or self.harmonic_distortion_ratio > 1.0:
+            violations.append("harmonic_distortion_out_of_unit_interval")
