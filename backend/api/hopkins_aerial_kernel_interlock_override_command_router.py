@@ -107,3 +107,6 @@ class SumOfCoherentSystemsPrimaryEquilibriumSolverM13:
             covariance_diag=[0.000300, 0.000150, 0.000240, 0.01],
         )
         self._telemetry_window: List[float] = []
+        self._residual_window: List[float] = []
+        self._audit_counter: int = 0
+
