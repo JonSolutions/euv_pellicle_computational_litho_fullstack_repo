@@ -209,3 +209,6 @@ class SumOfCoherentSystemsPrimaryEquilibriumSolverM13:
             prev_ft = self.state_vector.consecutive_fault_ticks
             self.state_vector.consecutive_fault_ticks = max(0, prev_ft - 1)
             self.state_vector.regime = SumOfCoherentSystemsState.HIGH_GRADIENT_DAMPING
+        else:
+            self.state_vector.consecutive_fault_ticks = 0
+            self.state_vector.regime = SumOfCoherentSystemsState.CLOSED_LOOP_ACTIVE
