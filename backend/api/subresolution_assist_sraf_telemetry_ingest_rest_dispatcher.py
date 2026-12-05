@@ -112,3 +112,44 @@ class InverseAssistFeatureBarPrimaryEquilibriumSolverM11:
 
     def evaluate_governing_law(self, frame: InverseAssistFeatureBarFrame) -> Dict[str, float]:
         primary_signal = float(frame.sraf_printing_margin)
+        secondary_signal = float(frame.nils_log_slope)
+        coupled_signal = float(frame.gradient_step_nm)
+        norm_p = primary_signal / max(abs(self.reference_setpoint), 1e-9)
+        norm_s = secondary_signal / max(abs(self.reference_setpoint * 0.25 + 1.0), 1e-9)
+        non_linear_term = math.tanh(norm_p - 1.0) * math.exp(-0.15 * abs(norm_s))
+        helmholtz_free_energy = (
+            0.5 * (primary_signal - self.reference_setpoint) ** 2
+            + 0.18 * coupled_signal * non_linear_term
+            + PRIMARY_LAW_COEFF * (secondary_signal ** 2)
+        )
+        jacobian_determinant = 1.0 + self.gain_alpha * (1.0 - math.tanh(norm_p - 1.0) ** 2)
+        damping_ratio = 1.0 / (1.0 + frame.harmonic_distortion_ratio * frame.ambient_stress_factor)
+        return {
+            "normalized_primary": round(norm_p, 8),
+            "normalized_secondary": round(norm_s, 8),
+            "non_linear_coupling": round(non_linear_term, 8),
+            "helmholtz_energy": round(helmholtz_free_energy, 8),
+            "jacobian_determinant": round(jacobian_determinant, 8),
+            "effective_damping_ratio": round(damping_ratio, 8),
+        }
+
+    def step_extended_kalman_filter(self, frame: InverseAssistFeatureBarFrame) -> Dict[str, Any]:
+        is_valid, errors = frame.validate_physical_bounds()
+        if not is_valid:
+            self.state_vector.consecutive_fault_ticks += 1
+            self.state_vector.regime = InverseAssistFeatureBarState.DEGRADED_FALLBACK
+            return {
+                "status": "REJECTED_FRAME",
+                "errors": errors,
+                "regime": self.state_vector.regime.value,
+            }
+        x0, x1, x2, x3 = self.state_vector.state_estimate
+        p0, p1, p2, p3 = self.state_vector.covariance_diag
+        pred_x0 = x0 + self.dt_sec * x1
+        pred_x1 = 0.96 * x1 - 0.12 * (x0 - self.reference_setpoint)
+        pred_x2 = 0.88 * x2 + 0.12 * frame.gradient_step_nm
+        pred_x3 = max(0.05, min(2.5, x3 * (1.0 - 0.01 * frame.harmonic_distortion_ratio)))
+        q_proc = max(self.tolerance_band * 0.05, 1e-7)
+        pred_p0 = p0 + self.dt_sec * p1 + q_proc
+        pred_p1 = p1 * 0.94 + q_proc
+        pred_p2 = p2 * 0.95 + q_proc
