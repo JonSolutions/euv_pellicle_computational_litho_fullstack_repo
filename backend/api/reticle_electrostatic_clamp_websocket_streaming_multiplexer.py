@@ -47,3 +47,4 @@ class ULEGlassReticleChuckFrame:
     slip_friction_coeff: float
     peak_membrane_kelvin: float
     rms_wavefront_mwaves: float
+    harmonic_distortion_ratio: float
