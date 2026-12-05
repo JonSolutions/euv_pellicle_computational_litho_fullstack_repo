@@ -176,3 +176,9 @@ class SumOfCoherentSystemsPrimaryEquilibriumSolverM13:
         if len(self._telemetry_window) > 128:
             self._telemetry_window.pop(0)
         self._residual_window.append(mahalanobis_dist)
+        if len(self._residual_window) > 128:
+            self._residual_window.pop(0)
+        self.state_vector.integrated_lyapunov_energy = round(
+            0.92 * self.state_vector.integrated_lyapunov_energy + 0.08 * mahalanobis_d2, 8
+        )
+        self._transition_operational_regime(mahalanobis_dist, frame.redundant_channel_ok)
