@@ -84,3 +84,4 @@ class ULEGlassReticleChuckKalmanStateVector:
 
     def covariance_trace(self) -> float:
         return float(sum(max(c, 1e-12) for c in self.covariance_diag))
+
