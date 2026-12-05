@@ -110,3 +110,5 @@ class InverseAssistFeatureBarPrimaryEquilibriumSolverM11:
         self._residual_window: List[float] = []
         self._audit_counter: int = 0
 
+    def evaluate_governing_law(self, frame: InverseAssistFeatureBarFrame) -> Dict[str, float]:
+        primary_signal = float(frame.sraf_printing_margin)
