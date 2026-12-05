@@ -41,3 +41,4 @@ class ULEGlassReticleChuckState(str, Enum):
 @dataclass(frozen=True)
 class ULEGlassReticleChuckFrame:
     frame_id: str
+    facility_node: str
