@@ -61,3 +61,11 @@ class ULEGlassReticleChuckFrame:
             violations.append("slip_friction_coeff_non_finite")
         if self.harmonic_distortion_ratio < 0.0 or self.harmonic_distortion_ratio > 1.0:
             violations.append("harmonic_distortion_out_of_unit_interval")
+        if self.ambient_stress_factor <= 0.0:
+            violations.append("ambient_stress_factor_non_positive")
+        return (len(violations) == 0, violations)
+
+    def compute_normalized_deviation(self) -> float:
+        delta_a = abs(self.clamp_flatness_nm - NOMINAL_BASELINE_A) / max(NOMINAL_BASELINE_A, 1e-9)
+        delta_b = abs(self.peak_membrane_kelvin - NOMINAL_BASELINE_B) / max(NOMINAL_BASELINE_B, 1e-9)
+        weighted = 0.62 * delta_a + 0.38 * delta_b
