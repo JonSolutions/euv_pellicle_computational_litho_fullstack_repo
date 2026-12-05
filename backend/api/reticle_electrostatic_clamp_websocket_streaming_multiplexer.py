@@ -57,3 +57,5 @@ class ULEGlassReticleChuckFrame:
             violations.append("timestamp_ms_must_be_positive")
         if math.isnan(self.clamp_flatness_nm) or math.isinf(self.clamp_flatness_nm):
             violations.append("clamp_flatness_nm_non_finite")
+        if math.isnan(self.slip_friction_coeff) or math.isinf(self.slip_friction_coeff):
+            violations.append("slip_friction_coeff_non_finite")
