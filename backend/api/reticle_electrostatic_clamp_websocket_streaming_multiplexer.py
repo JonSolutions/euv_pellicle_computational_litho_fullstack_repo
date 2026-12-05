@@ -59,3 +59,5 @@ class ULEGlassReticleChuckFrame:
             violations.append("clamp_flatness_nm_non_finite")
         if math.isnan(self.slip_friction_coeff) or math.isinf(self.slip_friction_coeff):
             violations.append("slip_friction_coeff_non_finite")
+        if self.harmonic_distortion_ratio < 0.0 or self.harmonic_distortion_ratio > 1.0:
+            violations.append("harmonic_distortion_out_of_unit_interval")
