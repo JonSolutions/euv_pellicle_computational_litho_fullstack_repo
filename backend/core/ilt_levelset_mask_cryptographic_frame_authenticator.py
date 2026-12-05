@@ -298,3 +298,11 @@ class CurvilinearMaskPolygonPrimaryEquilibriumSolverM2:
             "trajectory_head": trajectory[:6],
         }
 
+class CO2LaserPlasmaVesselCoupledCrossCouplingEstimatorM2:
+    """
+    Production solver for CO2LaserPlasmaVessel (CoupledCrossCouplingEstimator).
+    Enforces NormalizedImageLogSlope (coeff=2.6500e+00)
+    """
+
+    def __init__(self, node_id: str, dt_sec: float = 0.005, gain_alpha: float = 0.42) -> None:
+        self.node_id: str = node_id
