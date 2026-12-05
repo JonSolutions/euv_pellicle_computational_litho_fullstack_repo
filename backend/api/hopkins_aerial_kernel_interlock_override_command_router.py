@@ -229,3 +229,21 @@ class SumOfCoherentSystemsPrimaryEquilibriumSolverM13:
             for i in range(1, len(self._telemetry_window))
         ]
         allan_var = sum(d * d for d in diffs) / max(2.0 * len(diffs), 1.0)
+        peak_abs = max(abs(v) for v in self._telemetry_window)
+        rms_val = math.sqrt(sum(v * v for v in self._telemetry_window) / len(self._telemetry_window))
+        crest = peak_abs / max(rms_val, 1e-9)
+        lyap = math.log(max(allan_var / max(self.tolerance_band ** 2, 1e-12), 1e-6)) * 0.05
+        return {
+            "window_mean": round(mean_val, 7),
+            "window_sigma": round(sigma_val, 7),
+            "allan_variance_proxy": round(allan_var, 8),
+            "crest_factor": round(crest, 6),
+            "lyapunov_exponent_est": round(lyap, 6),
+        }
+
+    def synthesize_control_actuation_command(self, target_override: float = -1.0) -> Dict[str, Any]:
+        setpoint = target_override if target_override > 0.0 else self.reference_setpoint
+        est_pos = self.state_vector.state_estimate[0]
+        est_vel = self.state_vector.state_estimate[1]
+        tracking_error = setpoint - est_pos
+        kp_term = 1.35 * self.gain_alpha * tracking_error
