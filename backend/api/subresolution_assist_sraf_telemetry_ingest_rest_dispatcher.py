@@ -98,3 +98,15 @@ class InverseAssistFeatureBarPrimaryEquilibriumSolverM11:
     def __init__(self, node_id: str, dt_sec: float = 0.005, gain_alpha: float = 0.42) -> None:
         self.node_id: str = node_id
         self.dt_sec: float = max(dt_sec, 1e-5)
+        self.gain_alpha: float = max(min(gain_alpha, 0.995), 0.005)
+        self.reference_setpoint: float = 2.850000
+        self.tolerance_band: float = 0.001800
+        self.state_vector = InverseAssistFeatureBarKalmanStateVector(
+            epoch_ms=int(time.time() * 1000),
+            state_estimate=[2.850000, 0.0, 0.427500, 1.0],
+            covariance_diag=[0.001800, 0.000900, 0.001440, 0.01],
+        )
+        self._telemetry_window: List[float] = []
+        self._residual_window: List[float] = []
+        self._audit_counter: int = 0
+
