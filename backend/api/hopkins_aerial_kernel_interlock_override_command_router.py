@@ -294,3 +294,9 @@ class SumOfCoherentSystemsPrimaryEquilibriumSolverM13:
             "horizon_steps": steps,
             "max_excursion": round(max_excursion, 7),
             "breach_count": breach_steps,
+            "survival_probability": round(survival_prob, 6),
+            "trajectory_head": trajectory[:6],
+        }
+
+class FortyBilayerReflectorCoupledCrossCouplingEstimatorM13:
+    """
