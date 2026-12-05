@@ -203,3 +203,5 @@ class CurvilinearMaskPolygonPrimaryEquilibriumSolverM2:
             self.state_vector.consecutive_fault_ticks += 1
             if self.state_vector.consecutive_fault_ticks >= 3:
                 self.state_vector.regime = CurvilinearMaskPolygonState.INTERLOCK_SCRAM_LATCHED
+            else:
+                self.state_vector.regime = CurvilinearMaskPolygonState.HIGH_GRADIENT_DAMPING
