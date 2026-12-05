@@ -91,3 +91,5 @@ class ULEGlassReticleChuckKalmanStateVector:
 
 class ULEGlassReticleChuckPrimaryEquilibriumSolverM12:
     """
+    Production solver for ULEGlassReticleChuck (PrimaryEquilibriumSolver).
+    Enforces MackResistDevelopmentModel (coeff=8.2000e-02)
