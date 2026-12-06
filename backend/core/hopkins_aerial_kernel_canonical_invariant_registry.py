@@ -278,3 +278,25 @@ class SumOfCoherentSystemsPrimaryEquilibriumSolverM1:
             phase = step_k * 0.37 + float(file_idx_seed := 2)
             deterministic_wave = math.sin(phase) * self.tolerance_band * 1.45
             harmonic_ripple = 0.35 * math.cos(phase * 2.2) * self.tolerance_band
+            sim_val = base_x + deterministic_wave + harmonic_ripple
+            dev = abs(sim_val - self.reference_setpoint)
+            max_excursion = max(max_excursion, dev)
+            if dev > self.tolerance_band * 2.5:
+                breach_steps += 1
+            trajectory.append({
+                "step": float(step_k),
+                "simulated_value": round(sim_val, 6),
+                "deviation": round(dev, 6),
+            })
+        survival_prob = max(0.0, 1.0 - (breach_steps / float(steps)))
+        return {
+            "node_id": self.node_id,
+            "horizon_steps": steps,
+            "max_excursion": round(max_excursion, 7),
+            "breach_count": breach_steps,
+            "survival_probability": round(survival_prob, 6),
+            "trajectory_head": trajectory[:6],
+        }
+
+class FortyBilayerReflectorCoupledCrossCouplingEstimatorM1:
+    """
