@@ -315,3 +315,5 @@ class PoissonResistAcidGridCoupledCrossCouplingEstimatorM3:
             state_estimate=[1.450000, 0.0, 0.217500, 1.0],
             covariance_diag=[0.000200, 0.000100, 0.000160, 0.01],
         )
+        self._telemetry_window: List[float] = []
+        self._residual_window: List[float] = []
