@@ -301,3 +301,11 @@ class SumOfCoherentSystemsPrimaryEquilibriumSolverM1:
 class FortyBilayerReflectorCoupledCrossCouplingEstimatorM1:
     """
     Production solver for FortyBilayerReflector (CoupledCrossCouplingEstimator).
+    Enforces StefanBoltzmannPellicleCooling (coeff=5.6704e-08)
+    """
+
+    def __init__(self, node_id: str, dt_sec: float = 0.005, gain_alpha: float = 0.42) -> None:
+        self.node_id: str = node_id
+        self.dt_sec: float = max(dt_sec, 1e-5)
+        self.gain_alpha: float = max(min(gain_alpha, 0.995), 0.005)
+        self.reference_setpoint: float = 13.500000
