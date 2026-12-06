@@ -309,3 +309,8 @@ class FortyBilayerReflectorCoupledCrossCouplingEstimatorM1:
         self.dt_sec: float = max(dt_sec, 1e-5)
         self.gain_alpha: float = max(min(gain_alpha, 0.995), 0.005)
         self.reference_setpoint: float = 13.500000
+        self.tolerance_band: float = 0.000400
+        self.state_vector = SumOfCoherentSystemsKalmanStateVector(
+            epoch_ms=int(time.time() * 1000),
+            state_estimate=[13.500000, 0.0, 2.025000, 1.0],
+            covariance_diag=[0.000400, 0.000200, 0.000320, 0.01],
