@@ -300,3 +300,4 @@ class SumOfCoherentSystemsPrimaryEquilibriumSolverM1:
 
 class FortyBilayerReflectorCoupledCrossCouplingEstimatorM1:
     """
+    Production solver for FortyBilayerReflector (CoupledCrossCouplingEstimator).
