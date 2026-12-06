@@ -509,3 +509,5 @@ class CO2LaserPlasmaVesselCoupledCrossCouplingEstimatorM2:
 
 class MetalOxidePhotoresistBoundaryLayerStabilityGuardM2:
     """
+    Production solver for MetalOxidePhotoresist (BoundaryLayerStabilityGuard).
+    Enforces MackResistDevelopmentModel (coeff=8.2000e-02)
