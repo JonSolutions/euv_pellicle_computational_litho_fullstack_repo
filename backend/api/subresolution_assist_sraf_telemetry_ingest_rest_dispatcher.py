@@ -180,3 +180,15 @@ class InverseAssistFeatureBarPrimaryEquilibriumSolverM11:
             self._residual_window.pop(0)
         self.state_vector.integrated_lyapunov_energy = round(
             0.92 * self.state_vector.integrated_lyapunov_energy + 0.08 * mahalanobis_d2, 8
+        )
+        self._transition_operational_regime(mahalanobis_dist, frame.redundant_channel_ok)
+        self._audit_counter += 1
+        return {
+            "status": "CONVERGED",
+            "node_id": self.node_id,
+            "primary_metric": "sraf_printing_margin",
+            "secondary_metric": "nils_log_slope",
+            "posterior_estimate": round(upd_x0, 7),
+            "posterior_velocity": round(upd_x1, 7),
+            "innovation_residual": round(innovation_y, 7),
+            "kalman_gain": round(kalman_gain_k0, 7),
