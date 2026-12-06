@@ -341,3 +341,5 @@ class FortyBilayerReflectorCoupledCrossCouplingEstimatorM1:
             "jacobian_determinant": round(jacobian_determinant, 8),
             "effective_damping_ratio": round(damping_ratio, 8),
         }
+
+    def step_extended_kalman_filter(self, frame: SumOfCoherentSystemsFrame) -> Dict[str, Any]:
