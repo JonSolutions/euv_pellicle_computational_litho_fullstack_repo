@@ -406,3 +406,5 @@ class CO2LaserPlasmaVesselCoupledCrossCouplingEstimatorM2:
             "regime": self.state_vector.regime.value,
             "audit_seq": self._audit_counter,
         }
+
+    def _transition_operational_regime(self, m_dist: float, redundant_ok: bool) -> None:
