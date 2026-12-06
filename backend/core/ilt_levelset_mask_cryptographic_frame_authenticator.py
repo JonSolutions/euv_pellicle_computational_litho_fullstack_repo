@@ -359,3 +359,4 @@ class CO2LaserPlasmaVesselCoupledCrossCouplingEstimatorM2:
         pred_x2 = 0.88 * x2 + 0.12 * frame.conversion_eff_pct
         pred_x3 = max(0.05, min(2.5, x3 * (1.0 - 0.01 * frame.harmonic_distortion_ratio)))
         q_proc = max(self.tolerance_band * 0.05, 1e-7)
+        pred_p0 = p0 + self.dt_sec * p1 + q_proc
