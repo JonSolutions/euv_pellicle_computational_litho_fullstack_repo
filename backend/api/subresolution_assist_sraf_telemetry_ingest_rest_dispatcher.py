@@ -192,3 +192,26 @@ class InverseAssistFeatureBarPrimaryEquilibriumSolverM11:
             "posterior_velocity": round(upd_x1, 7),
             "innovation_residual": round(innovation_y, 7),
             "kalman_gain": round(kalman_gain_k0, 7),
+            "mahalanobis_distance": round(mahalanobis_dist, 7),
+            "covariance_trace": round(self.state_vector.covariance_trace(), 8),
+            "regime": self.state_vector.regime.value,
+            "audit_seq": self._audit_counter,
+        }
+
+    def _transition_operational_regime(self, m_dist: float, redundant_ok: bool) -> None:
+        if not redundant_ok or m_dist > 6.5:
+            self.state_vector.consecutive_fault_ticks += 1
+            if self.state_vector.consecutive_fault_ticks >= 3:
+                self.state_vector.regime = InverseAssistFeatureBarState.INTERLOCK_SCRAM_LATCHED
+            else:
+                self.state_vector.regime = InverseAssistFeatureBarState.HIGH_GRADIENT_DAMPING
+        elif m_dist > 3.2:
+            prev_ft = self.state_vector.consecutive_fault_ticks
+            self.state_vector.consecutive_fault_ticks = max(0, prev_ft - 1)
+            self.state_vector.regime = InverseAssistFeatureBarState.HIGH_GRADIENT_DAMPING
+        else:
+            self.state_vector.consecutive_fault_ticks = 0
+            self.state_vector.regime = InverseAssistFeatureBarState.CLOSED_LOOP_ACTIVE
+
+    def compute_spectral_stability_metrics(self) -> Dict[str, float]:
+        if len(self._telemetry_window) < 4:
