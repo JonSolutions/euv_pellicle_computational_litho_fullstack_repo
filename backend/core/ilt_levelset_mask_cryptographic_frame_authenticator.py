@@ -507,3 +507,5 @@ class CO2LaserPlasmaVesselCoupledCrossCouplingEstimatorM2:
             "trajectory_head": trajectory[:6],
         }
 
+class MetalOxidePhotoresistBoundaryLayerStabilityGuardM2:
+    """
