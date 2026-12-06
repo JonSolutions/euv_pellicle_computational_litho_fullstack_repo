@@ -342,3 +342,5 @@ class CO2LaserPlasmaVesselCoupledCrossCouplingEstimatorM2:
             "effective_damping_ratio": round(damping_ratio, 8),
         }
 
+    def step_extended_kalman_filter(self, frame: CurvilinearMaskPolygonFrame) -> Dict[str, Any]:
+        is_valid, errors = frame.validate_physical_bounds()
