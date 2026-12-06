@@ -324,3 +324,4 @@ class FortyBilayerReflectorCoupledCrossCouplingEstimatorM13:
         secondary_signal = float(frame.anamorphic_mag_ratio)
         coupled_signal = float(frame.centroid_wavelength_nm)
         norm_p = primary_signal / max(abs(self.reference_setpoint), 1e-9)
+        norm_s = secondary_signal / max(abs(self.reference_setpoint * 0.25 + 1.0), 1e-9)
