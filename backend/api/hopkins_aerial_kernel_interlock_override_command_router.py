@@ -410,3 +410,9 @@ class FortyBilayerReflectorCoupledCrossCouplingEstimatorM13:
     def _transition_operational_regime(self, m_dist: float, redundant_ok: bool) -> None:
         if not redundant_ok or m_dist > 6.5:
             self.state_vector.consecutive_fault_ticks += 1
+            if self.state_vector.consecutive_fault_ticks >= 3:
+                self.state_vector.regime = SumOfCoherentSystemsState.INTERLOCK_SCRAM_LATCHED
+            else:
+                self.state_vector.regime = SumOfCoherentSystemsState.HIGH_GRADIENT_DAMPING
+        elif m_dist > 3.2:
+            prev_ft = self.state_vector.consecutive_fault_ticks
