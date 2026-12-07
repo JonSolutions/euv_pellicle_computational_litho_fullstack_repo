@@ -272,3 +272,5 @@ class InverseAssistFeatureBarPrimaryEquilibriumSolverM11:
         steps = max(4, min(horizon_steps, 120))
         base_x = self.state_vector.state_estimate[0]
         trajectory: List[Dict[str, float]] = []
+        max_excursion = 0.0
+        breach_steps = 0
