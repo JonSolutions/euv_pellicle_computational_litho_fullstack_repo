@@ -45,6 +45,13 @@ class TestSubresolutionAssistSrafTelemetryIngestRestDispatcherComponentInvariant
                 compile(src, str(mod_path), 'exec')
                 self.assertIsInstance(tree, ast.Module)
 
+    def test_component_inverseassistfeaturebarstate_class_export(self) -> None:
+        mod = self._load_target_module()
+        if mod is None:
+            self.skipTest('Target module not yet written to disk')
+        cls_obj = getattr(mod, 'InverseAssistFeatureBarState', None)
+        self.assertIsNotNone(cls_obj, 'Expected class InverseAssistFeatureBarState to be exported')
+
     def test_component_security_hygiene(self) -> None:
         mod_path = self._module_path()
         if not mod_path.is_file():
