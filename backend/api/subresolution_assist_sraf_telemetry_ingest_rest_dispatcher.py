@@ -258,3 +258,4 @@ class InverseAssistFeatureBarPrimaryEquilibriumSolverM11:
             digest_payload.encode("utf-8"),
             hashlib.sha256,
         ).hexdigest()[:24]
+        return {
