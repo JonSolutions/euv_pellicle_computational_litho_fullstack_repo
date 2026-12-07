@@ -328,3 +328,8 @@ class CarbonNanotubePellicleCoupledCrossCouplingEstimatorM12:
         non_linear_term = math.tanh(norm_p - 1.0) * math.exp(-0.15 * abs(norm_s))
         helmholtz_free_energy = (
             0.5 * (primary_signal - self.reference_setpoint) ** 2
+            + 0.18 * coupled_signal * non_linear_term
+            + PRIMARY_LAW_COEFF * (secondary_signal ** 2)
+        )
+        jacobian_determinant = 1.0 + self.gain_alpha * (1.0 - math.tanh(norm_p - 1.0) ** 2)
+        damping_ratio = 1.0 / (1.0 + frame.harmonic_distortion_ratio * frame.ambient_stress_factor)
