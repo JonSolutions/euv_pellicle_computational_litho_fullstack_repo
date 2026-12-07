@@ -419,3 +419,10 @@ class CarbonNanotubePellicleCoupledCrossCouplingEstimatorM12:
             self.state_vector.consecutive_fault_ticks = max(0, prev_ft - 1)
             self.state_vector.regime = ULEGlassReticleChuckState.HIGH_GRADIENT_DAMPING
         else:
+            self.state_vector.consecutive_fault_ticks = 0
+            self.state_vector.regime = ULEGlassReticleChuckState.CLOSED_LOOP_ACTIVE
+
+    def compute_spectral_stability_metrics(self) -> Dict[str, float]:
+        if len(self._telemetry_window) < 4:
+            return {
+                "window_mean": self.reference_setpoint,
