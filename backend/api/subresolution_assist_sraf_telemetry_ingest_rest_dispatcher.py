@@ -300,3 +300,18 @@ class InverseAssistFeatureBarPrimaryEquilibriumSolverM11:
 
 class CurvilinearMaskPolygonCoupledCrossCouplingEstimatorM11:
     """
+    Production solver for CurvilinearMaskPolygon (CoupledCrossCouplingEstimator).
+    Enforces HopkinsPartiallyCoherentImage (coeff=1.3500e+01)
+    """
+
+    def __init__(self, node_id: str, dt_sec: float = 0.005, gain_alpha: float = 0.42) -> None:
+        self.node_id: str = node_id
+        self.dt_sec: float = max(dt_sec, 1e-5)
+        self.gain_alpha: float = max(min(gain_alpha, 0.995), 0.005)
+        self.reference_setpoint: float = 14.200000
+        self.tolerance_band: float = 0.001200
+        self.state_vector = InverseAssistFeatureBarKalmanStateVector(
+            epoch_ms=int(time.time() * 1000),
+            state_estimate=[14.200000, 0.0, 2.130000, 1.0],
+            covariance_diag=[0.001200, 0.000600, 0.000960, 0.01],
+        )
