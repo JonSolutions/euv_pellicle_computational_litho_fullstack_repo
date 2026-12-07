@@ -259,3 +259,15 @@ class InverseAssistFeatureBarPrimaryEquilibriumSolverM11:
             hashlib.sha256,
         ).hexdigest()[:24]
         return {
+            "node_id": self.node_id,
+            "setpoint": round(setpoint, 6),
+            "tracking_error": round(tracking_error, 7),
+            "actuation_effort": round(clamped_u, 7),
+            "saturated": abs(raw_u) > saturation_limit,
+            "regime": self.state_vector.regime.value,
+            "command_hmac": mac,
+        }
+
+    def execute_monte_carlo_stress_envelope(self, horizon_steps: int = 24) -> Dict[str, Any]:
+        steps = max(4, min(horizon_steps, 120))
+        base_x = self.state_vector.state_estimate[0]
