@@ -315,3 +315,11 @@ class CurvilinearMaskPolygonCoupledCrossCouplingEstimatorM11:
             state_estimate=[14.200000, 0.0, 2.130000, 1.0],
             covariance_diag=[0.001200, 0.000600, 0.000960, 0.01],
         )
+        self._telemetry_window: List[float] = []
+        self._residual_window: List[float] = []
+        self._audit_counter: int = 0
+
+    def evaluate_governing_law(self, frame: InverseAssistFeatureBarFrame) -> Dict[str, float]:
+        primary_signal = float(frame.sraf_printing_margin)
+        secondary_signal = float(frame.nils_log_slope)
+        coupled_signal = float(frame.gradient_step_nm)
