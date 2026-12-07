@@ -341,3 +341,9 @@ class CarbonNanotubePellicleCoupledCrossCouplingEstimatorM12:
             "jacobian_determinant": round(jacobian_determinant, 8),
             "effective_damping_ratio": round(damping_ratio, 8),
         }
+
+    def step_extended_kalman_filter(self, frame: ULEGlassReticleChuckFrame) -> Dict[str, Any]:
+        is_valid, errors = frame.validate_physical_bounds()
+        if not is_valid:
+            self.state_vector.consecutive_fault_ticks += 1
+            self.state_vector.regime = ULEGlassReticleChuckState.DEGRADED_FALLBACK
