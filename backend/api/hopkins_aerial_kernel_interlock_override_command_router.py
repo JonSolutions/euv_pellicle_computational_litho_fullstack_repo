@@ -509,3 +509,4 @@ class FortyBilayerReflectorCoupledCrossCouplingEstimatorM13:
 
 class MagneticLevitationChuckBoundaryLayerStabilityGuardM13:
     """
+    Production solver for MagneticLevitationChuck (BoundaryLayerStabilityGuard).
