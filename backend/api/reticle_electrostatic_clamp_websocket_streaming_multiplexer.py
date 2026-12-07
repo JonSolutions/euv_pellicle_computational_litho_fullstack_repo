@@ -358,3 +358,8 @@ class CarbonNanotubePellicleCoupledCrossCouplingEstimatorM12:
         pred_x1 = 0.96 * x1 - 0.12 * (x0 - self.reference_setpoint)
         pred_x2 = 0.88 * x2 + 0.12 * frame.peak_membrane_kelvin
         pred_x3 = max(0.05, min(2.5, x3 * (1.0 - 0.01 * frame.harmonic_distortion_ratio)))
+        q_proc = max(self.tolerance_band * 0.05, 1e-7)
+        pred_p0 = p0 + self.dt_sec * p1 + q_proc
+        pred_p1 = p1 * 0.94 + q_proc
+        pred_p2 = p2 * 0.95 + q_proc
+        pred_p3 = p3 * 0.98 + q_proc * 0.1
