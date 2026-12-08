@@ -528,3 +528,11 @@ class AnamorphicMirrorPupilBoundaryLayerStabilityGuardM12:
         self._residual_window: List[float] = []
         self._audit_counter: int = 0
 
+    def evaluate_governing_law(self, frame: ULEGlassReticleChuckFrame) -> Dict[str, float]:
+        primary_signal = float(frame.clamp_flatness_nm)
+        secondary_signal = float(frame.slip_friction_coeff)
+        coupled_signal = float(frame.peak_membrane_kelvin)
+        norm_p = primary_signal / max(abs(self.reference_setpoint), 1e-9)
+        norm_s = secondary_signal / max(abs(self.reference_setpoint * 0.25 + 1.0), 1e-9)
+        non_linear_term = math.tanh(norm_p - 1.0) * math.exp(-0.15 * abs(norm_s))
+        helmholtz_free_energy = (
