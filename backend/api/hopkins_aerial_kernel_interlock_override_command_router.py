@@ -718,3 +718,12 @@ class MagneticLevitationChuckBoundaryLayerStabilityGuardM13:
 
 class SumOfCoherentSystemsOrchestratorPipelineM13:
     """
+    Coordinates SumOfCoherentSystems and FortyBilayerReflector solvers
+    with deterministic consensus voting and audit trail generation.
+    """
+
+    def __init__(self, facility_code: str = "FACILITY-ALPHA-01") -> None:
+        self.facility_code: str = facility_code
+        self.primary_solver = SumOfCoherentSystemsPrimaryEquilibriumSolverM13(f"{facility_code}-PRI")
+        self.coupled_solver = (
+            FortyBilayerReflectorCoupledCrossCouplingEstimatorM13(f"{facility_code}-CPL")
