@@ -768,3 +768,11 @@ class SumOfCoherentSystemsOrchestratorPipelineM13:
 
     def build_synthetic_verification_batch(self, count: int = 12) -> List[Any]:
         batch: List[SumOfCoherentSystemsFrame] = []
+        base_ts = 1763510000000
+        for idx in range(max(1, min(count, 64))):
+            wave = math.sin(idx * 0.45)
+            frame = SumOfCoherentSystemsFrame(
+                frame_id=f"EUV_PELL-FRM-{idx:04d}",
+                facility_node=self.facility_code,
+                timestamp_ms=base_ts + idx * 25,
+                tcc_eigenvalue_weight=round(NOMINAL_BASELINE_A + wave * NOMINAL_TOLERANCE_A * 0.85, 6),
