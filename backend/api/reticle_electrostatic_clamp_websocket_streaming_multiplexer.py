@@ -518,3 +518,9 @@ class AnamorphicMirrorPupilBoundaryLayerStabilityGuardM12:
         self.dt_sec: float = max(dt_sec, 1e-5)
         self.gain_alpha: float = max(min(gain_alpha, 0.995), 0.005)
         self.reference_setpoint: float = 18.000000
+        self.tolerance_band: float = 0.001500
+        self.state_vector = ULEGlassReticleChuckKalmanStateVector(
+            epoch_ms=int(time.time() * 1000),
+            state_estimate=[18.000000, 0.0, 2.700000, 1.0],
+            covariance_diag=[0.001500, 0.000750, 0.001200, 0.01],
+        )
