@@ -799,3 +799,12 @@ def run_hopkins_aerial_kernel_interlock_override_command_router_self_check() -> 
         "report": report,
     }
 
+
+if __name__ == "__main__":
+    summary = run_hopkins_aerial_kernel_interlock_override_command_router_self_check()
+    LOGGER.info("Self-check completed: verified=%s", summary["verified"])
+
+def compute_ilt_levelset_mask_harmonic_jacobian_p1(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
