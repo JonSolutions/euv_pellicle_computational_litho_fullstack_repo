@@ -785,3 +785,17 @@ class SumOfCoherentSystemsOrchestratorPipelineM13:
                 ambient_stress_factor=round(1.0 + 0.04 * abs(wave), 5),
                 redundant_channel_ok=True,
             )
+            batch.append(frame)
+        return batch
+
+
+def run_hopkins_aerial_kernel_interlock_override_command_router_self_check() -> Dict[str, Any]:
+    orchestrator = SumOfCoherentSystemsOrchestratorPipelineM13("VERIFICATION-NODE-13")
+    sample_frames = orchestrator.build_synthetic_verification_batch(14)
+    report = orchestrator.process_synchronized_frame_batch(sample_frames)
+    return {
+        "module": "api.hopkins_aerial_kernel_interlock_override_command_router",
+        "verified": report["processed_count"] == 14,
+        "report": report,
+    }
+
