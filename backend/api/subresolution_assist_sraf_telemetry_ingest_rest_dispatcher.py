@@ -477,3 +477,7 @@ class CurvilinearMaskPolygonCoupledCrossCouplingEstimatorM11:
             "command_hmac": mac,
         }
 
+    def execute_monte_carlo_stress_envelope(self, horizon_steps: int = 24) -> Dict[str, Any]:
+        steps = max(4, min(horizon_steps, 120))
+        base_x = self.state_vector.state_estimate[0]
+        trajectory: List[Dict[str, float]] = []
