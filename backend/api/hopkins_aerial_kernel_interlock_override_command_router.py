@@ -776,3 +776,12 @@ class SumOfCoherentSystemsOrchestratorPipelineM13:
                 facility_node=self.facility_code,
                 timestamp_ms=base_ts + idx * 25,
                 tcc_eigenvalue_weight=round(NOMINAL_BASELINE_A + wave * NOMINAL_TOLERANCE_A * 0.85, 6),
+                anamorphic_mag_ratio=round(NOMINAL_BASELINE_A * 0.22 + 1.0 + 0.05 * wave, 6),
+                centroid_wavelength_nm=round(
+                    NOMINAL_BASELINE_B + math.cos(idx * 0.35) * NOMINAL_TOLERANCE_B, 6
+                ),
+                overlay_residual_nm=round(0.380000 * (1.0 + 0.002 * wave), 6),
+                harmonic_distortion_ratio=round(0.02 + 0.01 * abs(wave), 5),
+                ambient_stress_factor=round(1.0 + 0.04 * abs(wave), 5),
+                redundant_channel_ok=True,
+            )
