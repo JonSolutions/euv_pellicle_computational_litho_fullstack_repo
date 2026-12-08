@@ -446,3 +446,10 @@ class CarbonNanotubePellicleCoupledCrossCouplingEstimatorM12:
             "window_mean": round(mean_val, 7),
             "window_sigma": round(sigma_val, 7),
             "allan_variance_proxy": round(allan_var, 8),
+            "crest_factor": round(crest, 6),
+            "lyapunov_exponent_est": round(lyap, 6),
+        }
+
+    def synthesize_control_actuation_command(self, target_override: float = -1.0) -> Dict[str, Any]:
+        setpoint = target_override if target_override > 0.0 else self.reference_setpoint
+        est_pos = self.state_vector.state_estimate[0]
