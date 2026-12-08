@@ -753,3 +753,7 @@ class SumOfCoherentSystemsOrchestratorPipelineM13:
                 "law_invariants": law_eval,
                 "actuation_command": act_cmd,
             }
+            results.append(composite)
+            self.execution_ledger.append(composite)
+        if len(self.execution_ledger) > 256:
+            self.execution_ledger = self.execution_ledger[-256:]
