@@ -541,3 +541,4 @@ class AnamorphicMirrorPupilBoundaryLayerStabilityGuardM12:
             + PRIMARY_LAW_COEFF * (secondary_signal ** 2)
         )
         jacobian_determinant = 1.0 + self.gain_alpha * (1.0 - math.tanh(norm_p - 1.0) ** 2)
+        damping_ratio = 1.0 / (1.0 + frame.harmonic_distortion_ratio * frame.ambient_stress_factor)
