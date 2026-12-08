@@ -727,3 +727,9 @@ class SumOfCoherentSystemsOrchestratorPipelineM13:
         self.primary_solver = SumOfCoherentSystemsPrimaryEquilibriumSolverM13(f"{facility_code}-PRI")
         self.coupled_solver = (
             FortyBilayerReflectorCoupledCrossCouplingEstimatorM13(f"{facility_code}-CPL")
+        )
+        self.boundary_solver = (
+            MagneticLevitationChuckBoundaryLayerStabilityGuardM13(f"{facility_code}-BND")
+        )
+        self.execution_ledger: List[Dict[str, Any]] = []
+
