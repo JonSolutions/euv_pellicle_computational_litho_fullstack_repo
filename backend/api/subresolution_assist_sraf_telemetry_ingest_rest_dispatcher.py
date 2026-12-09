@@ -506,3 +506,7 @@ class CurvilinearMaskPolygonCoupledCrossCouplingEstimatorM11:
             "survival_probability": round(survival_prob, 6),
             "trajectory_head": trajectory[:6],
         }
+
+class PoissonResistAcidGridBoundaryLayerStabilityGuardM11:
+    """
+    Production solver for PoissonResistAcidGrid (BoundaryLayerStabilityGuard).
