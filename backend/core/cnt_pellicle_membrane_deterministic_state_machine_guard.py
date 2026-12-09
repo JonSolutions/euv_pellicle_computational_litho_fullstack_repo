@@ -506,3 +506,6 @@ class PoissonResistAcidGridCoupledCrossCouplingEstimatorM3:
             "survival_probability": round(survival_prob, 6),
             "trajectory_head": trajectory[:6],
         }
+
+class ActinicDarkfieldScannerBoundaryLayerStabilityGuardM3:
+    """
