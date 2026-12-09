@@ -510,3 +510,21 @@ class CurvilinearMaskPolygonCoupledCrossCouplingEstimatorM11:
 class PoissonResistAcidGridBoundaryLayerStabilityGuardM11:
     """
     Production solver for PoissonResistAcidGrid (BoundaryLayerStabilityGuard).
+    Enforces StefanBoltzmannPellicleCooling (coeff=5.6704e-08)
+    """
+
+    def __init__(self, node_id: str, dt_sec: float = 0.005, gain_alpha: float = 0.42) -> None:
+        self.node_id: str = node_id
+        self.dt_sec: float = max(dt_sec, 1e-5)
+        self.gain_alpha: float = max(min(gain_alpha, 0.995), 0.005)
+        self.reference_setpoint: float = 1.450000
+        self.tolerance_band: float = 0.000200
+        self.state_vector = InverseAssistFeatureBarKalmanStateVector(
+            epoch_ms=int(time.time() * 1000),
+            state_estimate=[1.450000, 0.0, 0.217500, 1.0],
+            covariance_diag=[0.000200, 0.000100, 0.000160, 0.01],
+        )
+        self._telemetry_window: List[float] = []
+        self._residual_window: List[float] = []
+        self._audit_counter: int = 0
+
