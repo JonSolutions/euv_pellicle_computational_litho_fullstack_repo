@@ -379,3 +379,36 @@ class FortyBilayerReflectorCoupledCrossCouplingEstimatorM1:
         self.state_vector.state_estimate = [upd_x0, upd_x1, pred_x2, pred_x3]
         self.state_vector.covariance_diag = [upd_p0, upd_p1, pred_p2, pred_p3]
         self.state_vector.innovation_history.append(round(innovation_y, 8))
+        if len(self.state_vector.innovation_history) > 128:
+            self.state_vector.innovation_history.pop(0)
+        self._telemetry_window.append(measurement_z)
+        if len(self._telemetry_window) > 128:
+            self._telemetry_window.pop(0)
+        self._residual_window.append(mahalanobis_dist)
+        if len(self._residual_window) > 128:
+            self._residual_window.pop(0)
+        self.state_vector.integrated_lyapunov_energy = round(
+            0.92 * self.state_vector.integrated_lyapunov_energy + 0.08 * mahalanobis_d2, 8
+        )
+        self._transition_operational_regime(mahalanobis_dist, frame.redundant_channel_ok)
+        self._audit_counter += 1
+        return {
+            "status": "CONVERGED",
+            "node_id": self.node_id,
+            "primary_metric": "centroid_wavelength_nm",
+            "secondary_metric": "shadowing_hv_bias_nm",
+            "posterior_estimate": round(upd_x0, 7),
+            "posterior_velocity": round(upd_x1, 7),
+            "innovation_residual": round(innovation_y, 7),
+            "kalman_gain": round(kalman_gain_k0, 7),
+            "mahalanobis_distance": round(mahalanobis_dist, 7),
+            "covariance_trace": round(self.state_vector.covariance_trace(), 8),
+            "regime": self.state_vector.regime.value,
+            "audit_seq": self._audit_counter,
+        }
+
+    def _transition_operational_regime(self, m_dist: float, redundant_ok: bool) -> None:
+        if not redundant_ok or m_dist > 6.5:
+            self.state_vector.consecutive_fault_ticks += 1
+            if self.state_vector.consecutive_fault_ticks >= 3:
+                self.state_vector.regime = SumOfCoherentSystemsState.INTERLOCK_SCRAM_LATCHED
