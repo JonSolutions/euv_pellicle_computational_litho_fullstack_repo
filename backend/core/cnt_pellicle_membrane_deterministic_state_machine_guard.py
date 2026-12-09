@@ -518,3 +518,22 @@ class ActinicDarkfieldScannerBoundaryLayerStabilityGuardM3:
         self.dt_sec: float = max(dt_sec, 1e-5)
         self.gain_alpha: float = max(min(gain_alpha, 0.995), 0.005)
         self.reference_setpoint: float = 0.720000
+        self.tolerance_band: float = 0.000600
+        self.state_vector = CarbonNanotubePellicleKalmanStateVector(
+            epoch_ms=int(time.time() * 1000),
+            state_estimate=[0.720000, 0.0, 0.108000, 1.0],
+            covariance_diag=[0.000600, 0.000300, 0.000480, 0.01],
+        )
+        self._telemetry_window: List[float] = []
+        self._residual_window: List[float] = []
+        self._audit_counter: int = 0
+
+    def evaluate_governing_law(self, frame: CarbonNanotubePellicleFrame) -> Dict[str, float]:
+        primary_signal = float(frame.peak_membrane_kelvin)
+        secondary_signal = float(frame.euv_transmittance_pct)
+        coupled_signal = float(frame.line_width_roughness_nm)
+        norm_p = primary_signal / max(abs(self.reference_setpoint), 1e-9)
+        norm_s = secondary_signal / max(abs(self.reference_setpoint * 0.25 + 1.0), 1e-9)
+        non_linear_term = math.tanh(norm_p - 1.0) * math.exp(-0.15 * abs(norm_s))
+        helmholtz_free_energy = (
+            0.5 * (primary_signal - self.reference_setpoint) ** 2
