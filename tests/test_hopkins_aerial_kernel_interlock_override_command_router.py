@@ -56,6 +56,13 @@ class TestHopkinsAerialKernelInterlockOverrideCommandRouterComponentInvariants(u
         self.assertIn('verified', result)
         self.assertIn('report', result)
 
+    def test_component_compute_ilt_levelset_mask_harmonic_jacobian_p1_callable_signature(self) -> None:
+        mod = self._load_target_module()
+        if mod is None:
+            self.skipTest('Target module not yet written to disk')
+        target = getattr(mod, 'compute_ilt_levelset_mask_harmonic_jacobian_p1', None)
+        self.assertTrue(callable(target), 'Expected callable symbol compute_ilt_levelset_mask_harmonic_jacobian_p1')
+
     def test_component_sumofcoherentsystemsstate_class_export(self) -> None:
         mod = self._load_target_module()
         if mod is None:
