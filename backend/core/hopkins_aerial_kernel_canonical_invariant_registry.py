@@ -462,3 +462,8 @@ class FortyBilayerReflectorCoupledCrossCouplingEstimatorM1:
         saturation_limit = abs(self.reference_setpoint) * 0.45 + 5.0
         clamped_u = max(-saturation_limit, min(saturation_limit, raw_u))
         digest_payload = f"{self.node_id}:{self.state_vector.epoch_ms}:{clamped_u:.6f}"
+        mac = hmac.new(
+            SIGNING_ENV_REF.encode("utf-8"),
+            digest_payload.encode("utf-8"),
+            hashlib.sha256,
+        ).hexdigest()[:24]
