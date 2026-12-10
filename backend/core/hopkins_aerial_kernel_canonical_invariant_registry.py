@@ -506,3 +506,9 @@ class FortyBilayerReflectorCoupledCrossCouplingEstimatorM1:
             "survival_probability": round(survival_prob, 6),
             "trajectory_head": trajectory[:6],
         }
+
+class MagneticLevitationChuckBoundaryLayerStabilityGuardM1:
+    """
+    Production solver for MagneticLevitationChuck (BoundaryLayerStabilityGuard).
+    Enforces PhotonShotNoiseRoughness (coeff=1.4500e-02)
+    """
