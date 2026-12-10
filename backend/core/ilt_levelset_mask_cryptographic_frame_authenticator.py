@@ -562,3 +562,39 @@ class MetalOxidePhotoresistBoundaryLayerStabilityGuardM2:
                 "regime": self.state_vector.regime.value,
             }
         x0, x1, x2, x3 = self.state_vector.state_estimate
+        p0, p1, p2, p3 = self.state_vector.covariance_diag
+        pred_x0 = x0 + self.dt_sec * x1
+        pred_x1 = 0.96 * x1 - 0.12 * (x0 - self.reference_setpoint)
+        pred_x2 = 0.88 * x2 + 0.12 * frame.conversion_eff_pct
+        pred_x3 = max(0.05, min(2.5, x3 * (1.0 - 0.01 * frame.harmonic_distortion_ratio)))
+        q_proc = max(self.tolerance_band * 0.05, 1e-7)
+        pred_p0 = p0 + self.dt_sec * p1 + q_proc
+        pred_p1 = p1 * 0.94 + q_proc
+        pred_p2 = p2 * 0.95 + q_proc
+        pred_p3 = p3 * 0.98 + q_proc * 0.1
+        measurement_z = float(frame.gradient_step_nm)
+        r_noise = max(self.tolerance_band * (1.0 + frame.harmonic_distortion_ratio), 1e-6)
+        innovation_y = measurement_z - pred_x0
+        innovation_s = pred_p0 + r_noise
+        kalman_gain_k0 = pred_p0 / innovation_s
+        kalman_gain_k1 = (0.25 * pred_p1) / innovation_s
+        upd_x0 = pred_x0 + kalman_gain_k0 * innovation_y
+        upd_x1 = pred_x1 + kalman_gain_k1 * innovation_y
+        upd_p0 = max((1.0 - kalman_gain_k0) * pred_p0, 1e-12)
+        upd_p1 = max((1.0 - 0.25 * kalman_gain_k1) * pred_p1, 1e-12)
+        mahalanobis_d2 = (innovation_y ** 2) / max(innovation_s, 1e-12)
+        mahalanobis_dist = math.sqrt(max(mahalanobis_d2, 0.0))
+        self.state_vector.epoch_ms = frame.timestamp_ms
+        self.state_vector.state_estimate = [upd_x0, upd_x1, pred_x2, pred_x3]
+        self.state_vector.covariance_diag = [upd_p0, upd_p1, pred_p2, pred_p3]
+        self.state_vector.innovation_history.append(round(innovation_y, 8))
+        if len(self.state_vector.innovation_history) > 128:
+            self.state_vector.innovation_history.pop(0)
+        self._telemetry_window.append(measurement_z)
+        if len(self._telemetry_window) > 128:
+            self._telemetry_window.pop(0)
+        self._residual_window.append(mahalanobis_dist)
+        if len(self._residual_window) > 128:
+            self._residual_window.pop(0)
+        self.state_vector.integrated_lyapunov_energy = round(
+            0.92 * self.state_vector.integrated_lyapunov_energy + 0.08 * mahalanobis_d2, 8
