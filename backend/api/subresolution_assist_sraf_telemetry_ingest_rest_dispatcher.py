@@ -651,3 +651,37 @@ class PoissonResistAcidGridBoundaryLayerStabilityGuardM11:
         rms_val = math.sqrt(sum(v * v for v in self._telemetry_window) / len(self._telemetry_window))
         crest = peak_abs / max(rms_val, 1e-9)
         lyap = math.log(max(allan_var / max(self.tolerance_band ** 2, 1e-12), 1e-6)) * 0.05
+        return {
+            "window_mean": round(mean_val, 7),
+            "window_sigma": round(sigma_val, 7),
+            "allan_variance_proxy": round(allan_var, 8),
+            "crest_factor": round(crest, 6),
+            "lyapunov_exponent_est": round(lyap, 6),
+        }
+
+    def synthesize_control_actuation_command(self, target_override: float = -1.0) -> Dict[str, Any]:
+        setpoint = target_override if target_override > 0.0 else self.reference_setpoint
+        est_pos = self.state_vector.state_estimate[0]
+        est_vel = self.state_vector.state_estimate[1]
+        tracking_error = setpoint - est_pos
+        kp_term = 1.35 * self.gain_alpha * tracking_error
+        kd_term = -0.28 * self.gain_alpha * est_vel
+        integral_proxy = sum(self.state_vector.innovation_history[-16:]) * 0.04
+        raw_u = kp_term + kd_term + integral_proxy
+        saturation_limit = abs(self.reference_setpoint) * 0.45 + 5.0
+        clamped_u = max(-saturation_limit, min(saturation_limit, raw_u))
+        digest_payload = f"{self.node_id}:{self.state_vector.epoch_ms}:{clamped_u:.6f}"
+        mac = hmac.new(
+            SIGNING_ENV_REF.encode("utf-8"),
+            digest_payload.encode("utf-8"),
+            hashlib.sha256,
+        ).hexdigest()[:24]
+        return {
+            "node_id": self.node_id,
+            "setpoint": round(setpoint, 6),
+            "tracking_error": round(tracking_error, 7),
+            "actuation_effort": round(clamped_u, 7),
+            "saturated": abs(raw_u) > saturation_limit,
+            "regime": self.state_vector.regime.value,
+            "command_hmac": mac,
+        }
