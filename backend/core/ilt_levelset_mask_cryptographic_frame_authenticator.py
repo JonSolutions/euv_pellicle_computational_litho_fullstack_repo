@@ -728,3 +728,6 @@ class CurvilinearMaskPolygonOrchestratorPipelineM2:
         self.coupled_solver = (
             CO2LaserPlasmaVesselCoupledCrossCouplingEstimatorM2(f"{facility_code}-CPL")
         )
+        self.boundary_solver = (
+            MetalOxidePhotoresistBoundaryLayerStabilityGuardM2(f"{facility_code}-BND")
+        )
