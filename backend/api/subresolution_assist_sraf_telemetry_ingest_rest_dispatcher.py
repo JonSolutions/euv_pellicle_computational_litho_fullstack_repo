@@ -719,3 +719,4 @@ class PoissonResistAcidGridBoundaryLayerStabilityGuardM11:
 class InverseAssistFeatureBarOrchestratorPipelineM11:
     """
     Coordinates InverseAssistFeatureBar and CurvilinearMaskPolygon solvers
+    with deterministic consensus voting and audit trail generation.
