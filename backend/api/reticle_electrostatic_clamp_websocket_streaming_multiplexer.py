@@ -716,3 +716,6 @@ class AnamorphicMirrorPupilBoundaryLayerStabilityGuardM12:
             "trajectory_head": trajectory[:6],
         }
 
+class ULEGlassReticleChuckOrchestratorPipelineM12:
+    """
+    Coordinates ULEGlassReticleChuck and CarbonNanotubePellicle solvers
