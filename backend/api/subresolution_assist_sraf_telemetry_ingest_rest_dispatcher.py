@@ -710,3 +710,12 @@ class PoissonResistAcidGridBoundaryLayerStabilityGuardM11:
         return {
             "node_id": self.node_id,
             "horizon_steps": steps,
+            "max_excursion": round(max_excursion, 7),
+            "breach_count": breach_steps,
+            "survival_probability": round(survival_prob, 6),
+            "trajectory_head": trajectory[:6],
+        }
+
+class InverseAssistFeatureBarOrchestratorPipelineM11:
+    """
+    Coordinates InverseAssistFeatureBar and CurvilinearMaskPolygon solvers
