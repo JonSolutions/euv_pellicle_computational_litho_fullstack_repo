@@ -727,3 +727,4 @@ class ULEGlassReticleChuckOrchestratorPipelineM12:
         self.primary_solver = ULEGlassReticleChuckPrimaryEquilibriumSolverM12(f"{facility_code}-PRI")
         self.coupled_solver = (
             CarbonNanotubePellicleCoupledCrossCouplingEstimatorM12(f"{facility_code}-CPL")
+        )
