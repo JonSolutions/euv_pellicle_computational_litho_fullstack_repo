@@ -798,3 +798,8 @@ def run_ilt_levelset_mask_cryptographic_frame_authenticator_self_check() -> Dict
         "verified": report["processed_count"] == 14,
         "report": report,
     }
+
+
+if __name__ == "__main__":
+    summary = run_ilt_levelset_mask_cryptographic_frame_authenticator_self_check()
+    LOGGER.info("Self-check completed: verified=%s", summary["verified"])
