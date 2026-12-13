@@ -779,3 +779,16 @@ class CurvilinearMaskPolygonOrchestratorPipelineM2:
                 mrc_curvature_penalty=round(NOMINAL_BASELINE_A * 0.22 + 1.0 + 0.05 * wave, 6),
                 conversion_eff_pct=round(
                     NOMINAL_BASELINE_B + math.cos(idx * 0.35) * NOMINAL_TOLERANCE_B, 6
+                ),
+                acid_diffusion_len_nm=round(42.000000 * (1.0 + 0.002 * wave), 6),
+                harmonic_distortion_ratio=round(0.02 + 0.01 * abs(wave), 5),
+                ambient_stress_factor=round(1.0 + 0.04 * abs(wave), 5),
+                redundant_channel_ok=True,
+            )
+            batch.append(frame)
+        return batch
+
+
+def run_ilt_levelset_mask_cryptographic_frame_authenticator_self_check() -> Dict[str, Any]:
+    orchestrator = CurvilinearMaskPolygonOrchestratorPipelineM2("VERIFICATION-NODE-02")
+    sample_frames = orchestrator.build_synthetic_verification_batch(14)
