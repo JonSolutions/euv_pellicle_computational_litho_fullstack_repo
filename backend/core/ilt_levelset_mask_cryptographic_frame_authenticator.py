@@ -792,3 +792,9 @@ class CurvilinearMaskPolygonOrchestratorPipelineM2:
 def run_ilt_levelset_mask_cryptographic_frame_authenticator_self_check() -> Dict[str, Any]:
     orchestrator = CurvilinearMaskPolygonOrchestratorPipelineM2("VERIFICATION-NODE-02")
     sample_frames = orchestrator.build_synthetic_verification_batch(14)
+    report = orchestrator.process_synchronized_frame_batch(sample_frames)
+    return {
+        "module": "core.ilt_levelset_mask_cryptographic_frame_authenticator",
+        "verified": report["processed_count"] == 14,
+        "report": report,
+    }
