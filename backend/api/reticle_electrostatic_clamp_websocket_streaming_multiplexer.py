@@ -702,3 +702,8 @@ class AnamorphicMirrorPupilBoundaryLayerStabilityGuardM12:
             if dev > self.tolerance_band * 2.5:
                 breach_steps += 1
             trajectory.append({
+                "step": float(step_k),
+                "simulated_value": round(sim_val, 6),
+                "deviation": round(dev, 6),
+            })
+        survival_prob = max(0.0, 1.0 - (breach_steps / float(steps)))
