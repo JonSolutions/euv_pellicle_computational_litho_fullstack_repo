@@ -719,3 +719,8 @@ class AnamorphicMirrorPupilBoundaryLayerStabilityGuardM12:
 class ULEGlassReticleChuckOrchestratorPipelineM12:
     """
     Coordinates ULEGlassReticleChuck and CarbonNanotubePellicle solvers
+    with deterministic consensus voting and audit trail generation.
+    """
+
+    def __init__(self, facility_code: str = "FACILITY-ALPHA-01") -> None:
+        self.facility_code: str = facility_code
