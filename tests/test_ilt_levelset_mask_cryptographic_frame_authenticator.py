@@ -45,6 +45,24 @@ class TestIltLevelsetMaskCryptographicFrameAuthenticatorComponentInvariants(unit
                 compile(src, str(mod_path), 'exec')
                 self.assertIsInstance(tree, ast.Module)
 
+    def test_component_run_ilt_levelset_mask_cryptographic_frame_authenticator_self_check_contract_and_guards(self) -> None:
+        mod = self._load_target_module()
+        if mod is None:
+            self.skipTest('Target module not yet written to disk')
+        result = mod.run_ilt_levelset_mask_cryptographic_frame_authenticator_self_check()
+        self.assertIsNotNone(result, 'Expected structured return payload, got None')
+        self.assertIsInstance(result, dict)
+        self.assertIn('module', result)
+        self.assertIn('verified', result)
+        self.assertIn('report', result)
+
+    def test_component_curvilinearmaskpolygonstate_class_export(self) -> None:
+        mod = self._load_target_module()
+        if mod is None:
+            self.skipTest('Target module not yet written to disk')
+        cls_obj = getattr(mod, 'CurvilinearMaskPolygonState', None)
+        self.assertIsNotNone(cls_obj, 'Expected class CurvilinearMaskPolygonState to be exported')
+
     def test_component_security_hygiene(self) -> None:
         mod_path = self._module_path()
         if not mod_path.is_file():
