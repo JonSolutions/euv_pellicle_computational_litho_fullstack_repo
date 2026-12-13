@@ -765,3 +765,17 @@ class CurvilinearMaskPolygonOrchestratorPipelineM2:
             "stress_forecast": self.primary_solver.execute_monte_carlo_stress_envelope(16),
             "latest_decision": results[-1] if results else None,
         }
+
+    def build_synthetic_verification_batch(self, count: int = 12) -> List[Any]:
+        batch: List[CurvilinearMaskPolygonFrame] = []
+        base_ts = 1763510000000
+        for idx in range(max(1, min(count, 64))):
+            wave = math.sin(idx * 0.45)
+            frame = CurvilinearMaskPolygonFrame(
+                frame_id=f"EUV_PELL-FRM-{idx:04d}",
+                facility_node=self.facility_code,
+                timestamp_ms=base_ts + idx * 25,
+                gradient_step_nm=round(NOMINAL_BASELINE_A + wave * NOMINAL_TOLERANCE_A * 0.85, 6),
+                mrc_curvature_penalty=round(NOMINAL_BASELINE_A * 0.22 + 1.0 + 0.05 * wave, 6),
+                conversion_eff_pct=round(
+                    NOMINAL_BASELINE_B + math.cos(idx * 0.35) * NOMINAL_TOLERANCE_B, 6
