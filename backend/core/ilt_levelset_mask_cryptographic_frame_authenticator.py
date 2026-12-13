@@ -742,3 +742,26 @@ class CurvilinearMaskPolygonOrchestratorPipelineM2:
             r_bnd = self.boundary_solver.step_extended_kalman_filter(frame)
             law_eval = self.primary_solver.evaluate_governing_law(frame)
             act_cmd = self.primary_solver.synthesize_control_actuation_command()
+            if r_pri.get("regime") == "INTERLOCK_SCRAM_LATCHED":
+                tripped_channels += 1
+            composite = {
+                "frame_id": frame.frame_id,
+                "timestamp_ms": frame.timestamp_ms,
+                "primary_filter": r_pri,
+                "coupled_filter": r_cpl,
+                "boundary_filter": r_bnd,
+                "law_invariants": law_eval,
+                "actuation_command": act_cmd,
+            }
+            results.append(composite)
+            self.execution_ledger.append(composite)
+        if len(self.execution_ledger) > 256:
+            self.execution_ledger = self.execution_ledger[-256:]
+        return {
+            "facility_code": self.facility_code,
+            "processed_count": len(results),
+            "tripped_channels": tripped_channels,
+            "spectral_summary": self.primary_solver.compute_spectral_stability_metrics(),
+            "stress_forecast": self.primary_solver.execute_monte_carlo_stress_envelope(16),
+            "latest_decision": results[-1] if results else None,
+        }
