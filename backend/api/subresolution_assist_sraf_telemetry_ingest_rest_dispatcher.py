@@ -725,3 +725,11 @@ class InverseAssistFeatureBarOrchestratorPipelineM11:
     def __init__(self, facility_code: str = "FACILITY-ALPHA-01") -> None:
         self.facility_code: str = facility_code
         self.primary_solver = InverseAssistFeatureBarPrimaryEquilibriumSolverM11(f"{facility_code}-PRI")
+        self.coupled_solver = (
+            CurvilinearMaskPolygonCoupledCrossCouplingEstimatorM11(f"{facility_code}-CPL")
+        )
+        self.boundary_solver = (
+            PoissonResistAcidGridBoundaryLayerStabilityGuardM11(f"{facility_code}-BND")
+        )
+        self.execution_ledger: List[Dict[str, Any]] = []
+
