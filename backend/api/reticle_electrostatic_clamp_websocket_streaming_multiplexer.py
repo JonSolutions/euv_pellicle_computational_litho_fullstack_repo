@@ -724,3 +724,6 @@ class ULEGlassReticleChuckOrchestratorPipelineM12:
 
     def __init__(self, facility_code: str = "FACILITY-ALPHA-01") -> None:
         self.facility_code: str = facility_code
+        self.primary_solver = ULEGlassReticleChuckPrimaryEquilibriumSolverM12(f"{facility_code}-PRI")
+        self.coupled_solver = (
+            CarbonNanotubePellicleCoupledCrossCouplingEstimatorM12(f"{facility_code}-CPL")
