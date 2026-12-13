@@ -720,3 +720,8 @@ class InverseAssistFeatureBarOrchestratorPipelineM11:
     """
     Coordinates InverseAssistFeatureBar and CurvilinearMaskPolygon solvers
     with deterministic consensus voting and audit trail generation.
+    """
+
+    def __init__(self, facility_code: str = "FACILITY-ALPHA-01") -> None:
+        self.facility_code: str = facility_code
+        self.primary_solver = InverseAssistFeatureBarPrimaryEquilibriumSolverM11(f"{facility_code}-PRI")
