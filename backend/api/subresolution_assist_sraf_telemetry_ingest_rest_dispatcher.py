@@ -786,3 +786,4 @@ class InverseAssistFeatureBarOrchestratorPipelineM11:
                 redundant_channel_ok=True,
             )
             batch.append(frame)
+        return batch
