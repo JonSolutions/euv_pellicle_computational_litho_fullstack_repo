@@ -779,3 +779,10 @@ class InverseAssistFeatureBarOrchestratorPipelineM11:
                 nils_log_slope=round(NOMINAL_BASELINE_A * 0.22 + 1.0 + 0.05 * wave, 6),
                 gradient_step_nm=round(
                     NOMINAL_BASELINE_B + math.cos(idx * 0.35) * NOMINAL_TOLERANCE_B, 6
+                ),
+                line_width_roughness_nm=round(1.450000 * (1.0 + 0.002 * wave), 6),
+                harmonic_distortion_ratio=round(0.02 + 0.01 * abs(wave), 5),
+                ambient_stress_factor=round(1.0 + 0.04 * abs(wave), 5),
+                redundant_channel_ok=True,
+            )
+            batch.append(frame)
