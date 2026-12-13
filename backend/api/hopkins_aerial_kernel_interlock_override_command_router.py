@@ -924,3 +924,5 @@ def compute_chemically_amplified_car_harmonic_jacobian_p8(
         "eigen_stability_margin": round(eigen_margin, 8),
     }
 
+def compute_phase_defect_inspection_harmonic_jacobian_p9(
+    state_val: float, ref_val: float, stress_factor: float
