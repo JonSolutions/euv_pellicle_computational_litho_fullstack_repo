@@ -735,3 +735,10 @@ class InverseAssistFeatureBarOrchestratorPipelineM11:
 
     def process_synchronized_frame_batch(self, frames: Sequence[Any]) -> Dict[str, Any]:
         results: List[Dict[str, Any]] = []
+        tripped_channels = 0
+        for frame in frames:
+            r_pri = self.primary_solver.step_extended_kalman_filter(frame)
+            r_cpl = self.coupled_solver.step_extended_kalman_filter(frame)
+            r_bnd = self.boundary_solver.step_extended_kalman_filter(frame)
+            law_eval = self.primary_solver.evaluate_governing_law(frame)
+            act_cmd = self.primary_solver.synthesize_control_actuation_command()
