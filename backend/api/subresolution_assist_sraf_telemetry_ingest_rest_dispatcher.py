@@ -733,3 +733,5 @@ class InverseAssistFeatureBarOrchestratorPipelineM11:
         )
         self.execution_ledger: List[Dict[str, Any]] = []
 
+    def process_synchronized_frame_batch(self, frames: Sequence[Any]) -> Dict[str, Any]:
+        results: List[Dict[str, Any]] = []
