@@ -768,3 +768,14 @@ class InverseAssistFeatureBarOrchestratorPipelineM11:
 
     def build_synthetic_verification_batch(self, count: int = 12) -> List[Any]:
         batch: List[InverseAssistFeatureBarFrame] = []
+        base_ts = 1763510000000
+        for idx in range(max(1, min(count, 64))):
+            wave = math.sin(idx * 0.45)
+            frame = InverseAssistFeatureBarFrame(
+                frame_id=f"EUV_PELL-FRM-{idx:04d}",
+                facility_node=self.facility_code,
+                timestamp_ms=base_ts + idx * 25,
+                sraf_printing_margin=round(NOMINAL_BASELINE_A + wave * NOMINAL_TOLERANCE_A * 0.85, 6),
+                nils_log_slope=round(NOMINAL_BASELINE_A * 0.22 + 1.0 + 0.05 * wave, 6),
+                gradient_step_nm=round(
+                    NOMINAL_BASELINE_B + math.cos(idx * 0.35) * NOMINAL_TOLERANCE_B, 6
