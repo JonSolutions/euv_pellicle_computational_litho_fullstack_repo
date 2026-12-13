@@ -765,3 +765,6 @@ class InverseAssistFeatureBarOrchestratorPipelineM11:
             "stress_forecast": self.primary_solver.execute_monte_carlo_stress_envelope(16),
             "latest_decision": results[-1] if results else None,
         }
+
+    def build_synthetic_verification_batch(self, count: int = 12) -> List[Any]:
+        batch: List[InverseAssistFeatureBarFrame] = []
