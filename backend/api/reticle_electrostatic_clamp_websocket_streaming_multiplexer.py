@@ -809,3 +809,4 @@ def compute_ilt_levelset_mask_harmonic_jacobian_p1(
 ) -> Dict[str, float]:
     denom = max(abs(ref_val), 1e-9)
     norm = (state_val - ref_val) / denom
+    sech2 = 1.0 - math.tanh(norm) ** 2
