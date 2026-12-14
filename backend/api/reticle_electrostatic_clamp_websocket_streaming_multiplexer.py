@@ -793,3 +793,12 @@ def run_reticle_electrostatic_clamp_websocket_streaming_multiplexer_self_check()
     orchestrator = ULEGlassReticleChuckOrchestratorPipelineM12("VERIFICATION-NODE-12")
     sample_frames = orchestrator.build_synthetic_verification_batch(14)
     report = orchestrator.process_synchronized_frame_batch(sample_frames)
+    return {
+        "module": "api.reticle_electrostatic_clamp_websocket_streaming_multiplexer",
+        "verified": report["processed_count"] == 14,
+        "report": report,
+    }
+
+
+if __name__ == "__main__":
+    summary = run_reticle_electrostatic_clamp_websocket_streaming_multiplexer_self_check()
