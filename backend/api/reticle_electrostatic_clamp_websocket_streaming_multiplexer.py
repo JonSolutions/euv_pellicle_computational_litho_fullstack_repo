@@ -728,3 +728,15 @@ class ULEGlassReticleChuckOrchestratorPipelineM12:
         self.coupled_solver = (
             CarbonNanotubePellicleCoupledCrossCouplingEstimatorM12(f"{facility_code}-CPL")
         )
+        self.boundary_solver = (
+            AnamorphicMirrorPupilBoundaryLayerStabilityGuardM12(f"{facility_code}-BND")
+        )
+        self.execution_ledger: List[Dict[str, Any]] = []
+
+    def process_synchronized_frame_batch(self, frames: Sequence[Any]) -> Dict[str, Any]:
+        results: List[Dict[str, Any]] = []
+        tripped_channels = 0
+        for frame in frames:
+            r_pri = self.primary_solver.step_extended_kalman_filter(frame)
+            r_cpl = self.coupled_solver.step_extended_kalman_filter(frame)
+            r_bnd = self.boundary_solver.step_extended_kalman_filter(frame)
