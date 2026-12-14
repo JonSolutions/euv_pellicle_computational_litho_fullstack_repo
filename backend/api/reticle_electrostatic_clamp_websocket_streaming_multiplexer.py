@@ -740,3 +740,4 @@ class ULEGlassReticleChuckOrchestratorPipelineM12:
             r_pri = self.primary_solver.step_extended_kalman_filter(frame)
             r_cpl = self.coupled_solver.step_extended_kalman_filter(frame)
             r_bnd = self.boundary_solver.step_extended_kalman_filter(frame)
+            law_eval = self.primary_solver.evaluate_governing_law(frame)
