@@ -768,3 +768,28 @@ class ULEGlassReticleChuckOrchestratorPipelineM12:
 
     def build_synthetic_verification_batch(self, count: int = 12) -> List[Any]:
         batch: List[ULEGlassReticleChuckFrame] = []
+        base_ts = 1763510000000
+        for idx in range(max(1, min(count, 64))):
+            wave = math.sin(idx * 0.45)
+            frame = ULEGlassReticleChuckFrame(
+                frame_id=f"EUV_PELL-FRM-{idx:04d}",
+                facility_node=self.facility_code,
+                timestamp_ms=base_ts + idx * 25,
+                clamp_flatness_nm=round(NOMINAL_BASELINE_A + wave * NOMINAL_TOLERANCE_A * 0.85, 6),
+                slip_friction_coeff=round(NOMINAL_BASELINE_A * 0.22 + 1.0 + 0.05 * wave, 6),
+                peak_membrane_kelvin=round(
+                    NOMINAL_BASELINE_B + math.cos(idx * 0.35) * NOMINAL_TOLERANCE_B, 6
+                ),
+                rms_wavefront_mwaves=round(18.000000 * (1.0 + 0.002 * wave), 6),
+                harmonic_distortion_ratio=round(0.02 + 0.01 * abs(wave), 5),
+                ambient_stress_factor=round(1.0 + 0.04 * abs(wave), 5),
+                redundant_channel_ok=True,
+            )
+            batch.append(frame)
+        return batch
+
+
+def run_reticle_electrostatic_clamp_websocket_streaming_multiplexer_self_check() -> Dict[str, Any]:
+    orchestrator = ULEGlassReticleChuckOrchestratorPipelineM12("VERIFICATION-NODE-12")
+    sample_frames = orchestrator.build_synthetic_verification_batch(14)
+    report = orchestrator.process_synchronized_frame_batch(sample_frames)
