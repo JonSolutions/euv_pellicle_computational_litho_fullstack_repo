@@ -5,3 +5,9 @@ Standard: SEMI-P39-HIGHNA-EUV-2026
 Primary Law: NormalizedImageLogSlope (2.6500e+00)
 """
 
+from __future__ import annotations
+
+import hashlib
+import hmac
+import logging
+import math
