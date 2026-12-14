@@ -80,12 +80,17 @@ class TestIltLevelsetMaskCryptographicFrameAuthenticatorComponentInvariants(unit
         self.assertIn('jacobian_trace', result)
         self.assertIn('eigen_stability_margin', result)
 
-    def test_component_compute_mo_si_bragg_multilayer_harmonic_jacobian_p3_callable_signature(self) -> None:
+    def test_component_compute_mo_si_bragg_multilayer_harmonic_jacobian_p3_contract_and_guards(self) -> None:
         mod = self._load_target_module()
         if mod is None:
             self.skipTest('Target module not yet written to disk')
-        target = getattr(mod, 'compute_mo_si_bragg_multilayer_harmonic_jacobian_p3', None)
-        self.assertTrue(callable(target), 'Expected callable symbol compute_mo_si_bragg_multilayer_harmonic_jacobian_p3')
+        result = mod.compute_mo_si_bragg_multilayer_harmonic_jacobian_p3(1.5, 1.5, 1.5)
+        self.assertIsNotNone(result, 'Expected structured return payload, got None')
+        self.assertIsInstance(result, dict)
+        self.assertIn('normalized_residual', result)
+        self.assertIn('sech2_sensitivity', result)
+        self.assertIn('jacobian_trace', result)
+        self.assertIn('eigen_stability_margin', result)
 
     def test_component_curvilinearmaskpolygonstate_class_export(self) -> None:
         mod = self._load_target_module()
