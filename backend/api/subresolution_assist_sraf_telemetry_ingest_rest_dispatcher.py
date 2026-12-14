@@ -798,3 +798,8 @@ def run_subresolution_assist_sraf_telemetry_ingest_rest_dispatcher_self_check() 
         "verified": report["processed_count"] == 14,
         "report": report,
     }
+
+
+if __name__ == "__main__":
+    summary = run_subresolution_assist_sraf_telemetry_ingest_rest_dispatcher_self_check()
+    LOGGER.info("Self-check completed: verified=%s", summary["verified"])
