@@ -802,3 +802,10 @@ def run_reticle_electrostatic_clamp_websocket_streaming_multiplexer_self_check()
 
 if __name__ == "__main__":
     summary = run_reticle_electrostatic_clamp_websocket_streaming_multiplexer_self_check()
+    LOGGER.info("Self-check completed: verified=%s", summary["verified"])
+
+def compute_ilt_levelset_mask_harmonic_jacobian_p1(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
+    norm = (state_val - ref_val) / denom
