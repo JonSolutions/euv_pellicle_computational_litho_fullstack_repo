@@ -787,3 +787,14 @@ class InverseAssistFeatureBarOrchestratorPipelineM11:
             )
             batch.append(frame)
         return batch
+
+
+def run_subresolution_assist_sraf_telemetry_ingest_rest_dispatcher_self_check() -> Dict[str, Any]:
+    orchestrator = InverseAssistFeatureBarOrchestratorPipelineM11("VERIFICATION-NODE-11")
+    sample_frames = orchestrator.build_synthetic_verification_batch(14)
+    report = orchestrator.process_synchronized_frame_batch(sample_frames)
+    return {
+        "module": "api.subresolution_assist_sraf_telemetry_ingest_rest_dispatcher",
+        "verified": report["processed_count"] == 14,
+        "report": report,
+    }
