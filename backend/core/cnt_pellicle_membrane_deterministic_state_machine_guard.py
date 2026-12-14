@@ -669,3 +669,4 @@ class ActinicDarkfieldScannerBoundaryLayerStabilityGuardM3:
         integral_proxy = sum(self.state_vector.innovation_history[-16:]) * 0.04
         raw_u = kp_term + kd_term + integral_proxy
         saturation_limit = abs(self.reference_setpoint) * 0.45 + 5.0
+        clamped_u = max(-saturation_limit, min(saturation_limit, raw_u))
