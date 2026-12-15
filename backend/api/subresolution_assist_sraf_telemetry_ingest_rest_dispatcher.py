@@ -896,3 +896,5 @@ def compute_zernike_pupil_aberration_harmonic_jacobian_p6(
 
 def compute_wafer_stage_interferometer_harmonic_jacobian_p7(
     state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
