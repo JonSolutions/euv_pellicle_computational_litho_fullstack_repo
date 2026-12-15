@@ -601,3 +601,17 @@ class MagneticLevitationChuckBoundaryLayerStabilityGuardM1:
         )
         self._transition_operational_regime(mahalanobis_dist, frame.redundant_channel_ok)
         self._audit_counter += 1
+        return {
+            "status": "CONVERGED",
+            "node_id": self.node_id,
+            "primary_metric": "overlay_residual_nm",
+            "secondary_metric": "ma_sync_jitter_psec",
+            "posterior_estimate": round(upd_x0, 7),
+            "posterior_velocity": round(upd_x1, 7),
+            "innovation_residual": round(innovation_y, 7),
+            "kalman_gain": round(kalman_gain_k0, 7),
+            "mahalanobis_distance": round(mahalanobis_dist, 7),
+            "covariance_trace": round(self.state_vector.covariance_trace(), 8),
+            "regime": self.state_vector.regime.value,
+            "audit_seq": self._audit_counter,
+        }
