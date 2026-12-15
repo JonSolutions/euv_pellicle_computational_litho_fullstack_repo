@@ -56,6 +56,18 @@ class TestReticleElectrostaticClampWebsocketStreamingMultiplexerComponentInvaria
         self.assertIn('verified', result)
         self.assertIn('report', result)
 
+    def test_component_compute_ilt_levelset_mask_harmonic_jacobian_p1_contract_and_guards(self) -> None:
+        mod = self._load_target_module()
+        if mod is None:
+            self.skipTest('Target module not yet written to disk')
+        result = mod.compute_ilt_levelset_mask_harmonic_jacobian_p1(1.5, 1.5, 1.5)
+        self.assertIsNotNone(result, 'Expected structured return payload, got None')
+        self.assertIsInstance(result, dict)
+        self.assertIn('normalized_residual', result)
+        self.assertIn('sech2_sensitivity', result)
+        self.assertIn('jacobian_trace', result)
+        self.assertIn('eigen_stability_margin', result)
+
     def test_component_uleglassreticlechuckstate_class_export(self) -> None:
         mod = self._load_target_module()
         if mod is None:
