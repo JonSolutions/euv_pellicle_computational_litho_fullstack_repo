@@ -898,3 +898,7 @@ def compute_wafer_stage_interferometer_harmonic_jacobian_p7(
     state_val: float, ref_val: float, stress_factor: float
 ) -> Dict[str, float]:
     denom = max(abs(ref_val), 1e-9)
+    norm = (state_val - ref_val) / denom
+    sech2 = 1.0 - math.tanh(norm) ** 2
+    jac_trace = 1.0 + 0.42 * sech2 / max(stress_factor, 1e-6)
+    eigen_margin = jac_trace - 0.85 * abs(norm)
