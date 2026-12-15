@@ -731,3 +731,4 @@ class CarbonNanotubePellicleOrchestratorPipelineM3:
         self.boundary_solver = (
             ActinicDarkfieldScannerBoundaryLayerStabilityGuardM3(f"{facility_code}-BND")
         )
+        self.execution_ledger: List[Dict[str, Any]] = []
