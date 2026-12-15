@@ -914,3 +914,4 @@ def compute_chemically_amplified_car_harmonic_jacobian_p8(
 ) -> Dict[str, float]:
     denom = max(abs(ref_val), 1e-9)
     norm = (state_val - ref_val) / denom
+    sech2 = 1.0 - math.tanh(norm) ** 2
