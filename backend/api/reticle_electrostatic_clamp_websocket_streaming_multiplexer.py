@@ -849,3 +849,10 @@ def compute_mo_si_bragg_multilayer_harmonic_jacobian_p3(
         "eigen_stability_margin": round(eigen_margin, 8),
     }
 
+def compute_tin_droplet_lpp_source_harmonic_jacobian_p4(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
+    norm = (state_val - ref_val) / denom
+    sech2 = 1.0 - math.tanh(norm) ** 2
+    jac_trace = 1.0 + 0.42 * sech2 / max(stress_factor, 1e-6)
