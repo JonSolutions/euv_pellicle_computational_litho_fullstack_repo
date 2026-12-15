@@ -885,3 +885,14 @@ def compute_zernike_pupil_aberration_harmonic_jacobian_p6(
     denom = max(abs(ref_val), 1e-9)
     norm = (state_val - ref_val) / denom
     sech2 = 1.0 - math.tanh(norm) ** 2
+    jac_trace = 1.0 + 0.42 * sech2 / max(stress_factor, 1e-6)
+    eigen_margin = jac_trace - 0.85 * abs(norm)
+    return {
+        "normalized_residual": round(norm, 8),
+        "sech2_sensitivity": round(sech2, 8),
+        "jacobian_trace": round(jac_trace, 8),
+        "eigen_stability_margin": round(eigen_margin, 8),
+    }
+
+def compute_wafer_stage_interferometer_harmonic_jacobian_p7(
+    state_val: float, ref_val: float, stress_factor: float
