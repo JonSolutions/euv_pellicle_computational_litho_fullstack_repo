@@ -836,3 +836,5 @@ def compute_cnt_pellicle_membrane_harmonic_jacobian_p2(
 
 def compute_mo_si_bragg_multilayer_harmonic_jacobian_p3(
     state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
