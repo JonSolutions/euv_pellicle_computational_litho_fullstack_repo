@@ -722,3 +722,12 @@ class CarbonNanotubePellicleOrchestratorPipelineM3:
     with deterministic consensus voting and audit trail generation.
     """
 
+    def __init__(self, facility_code: str = "FACILITY-ALPHA-01") -> None:
+        self.facility_code: str = facility_code
+        self.primary_solver = CarbonNanotubePelliclePrimaryEquilibriumSolverM3(f"{facility_code}-PRI")
+        self.coupled_solver = (
+            PoissonResistAcidGridCoupledCrossCouplingEstimatorM3(f"{facility_code}-CPL")
+        )
+        self.boundary_solver = (
+            ActinicDarkfieldScannerBoundaryLayerStabilityGuardM3(f"{facility_code}-BND")
+        )
