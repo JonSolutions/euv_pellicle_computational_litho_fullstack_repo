@@ -732,3 +732,7 @@ class CarbonNanotubePellicleOrchestratorPipelineM3:
             ActinicDarkfieldScannerBoundaryLayerStabilityGuardM3(f"{facility_code}-BND")
         )
         self.execution_ledger: List[Dict[str, Any]] = []
+
+    def process_synchronized_frame_batch(self, frames: Sequence[Any]) -> Dict[str, Any]:
+        results: List[Dict[str, Any]] = []
+        tripped_channels = 0
