@@ -740,3 +740,17 @@ class CarbonNanotubePellicleOrchestratorPipelineM3:
             r_pri = self.primary_solver.step_extended_kalman_filter(frame)
             r_cpl = self.coupled_solver.step_extended_kalman_filter(frame)
             r_bnd = self.boundary_solver.step_extended_kalman_filter(frame)
+            law_eval = self.primary_solver.evaluate_governing_law(frame)
+            act_cmd = self.primary_solver.synthesize_control_actuation_command()
+            if r_pri.get("regime") == "INTERLOCK_SCRAM_LATCHED":
+                tripped_channels += 1
+            composite = {
+                "frame_id": frame.frame_id,
+                "timestamp_ms": frame.timestamp_ms,
+                "primary_filter": r_pri,
+                "coupled_filter": r_cpl,
+                "boundary_filter": r_bnd,
+                "law_invariants": law_eval,
+                "actuation_command": act_cmd,
+            }
+            results.append(composite)
