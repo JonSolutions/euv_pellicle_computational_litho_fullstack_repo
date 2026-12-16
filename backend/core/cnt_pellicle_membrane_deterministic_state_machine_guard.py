@@ -738,3 +738,5 @@ class CarbonNanotubePellicleOrchestratorPipelineM3:
         tripped_channels = 0
         for frame in frames:
             r_pri = self.primary_solver.step_extended_kalman_filter(frame)
+            r_cpl = self.coupled_solver.step_extended_kalman_filter(frame)
+            r_bnd = self.boundary_solver.step_extended_kalman_filter(frame)
