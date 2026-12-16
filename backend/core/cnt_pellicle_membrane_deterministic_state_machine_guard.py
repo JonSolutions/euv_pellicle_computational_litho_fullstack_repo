@@ -736,3 +736,5 @@ class CarbonNanotubePellicleOrchestratorPipelineM3:
     def process_synchronized_frame_batch(self, frames: Sequence[Any]) -> Dict[str, Any]:
         results: List[Dict[str, Any]] = []
         tripped_channels = 0
+        for frame in frames:
+            r_pri = self.primary_solver.step_extended_kalman_filter(frame)
