@@ -46,3 +46,20 @@ class PoissonResistAcidGridFrame:
     line_width_roughness_nm: float
     missing_contact_ppm: float
     acid_diffusion_len_nm: float
+    tcc_eigenvalue_weight: float
+    harmonic_distortion_ratio: float
+    ambient_stress_factor: float
+    redundant_channel_ok: bool = True
+
+    def validate_physical_bounds(self) -> Tuple[bool, List[str]]:
+        violations: List[str] = []
+        if self.timestamp_ms <= 0:
+            violations.append("timestamp_ms_must_be_positive")
+        if math.isnan(self.line_width_roughness_nm) or math.isinf(self.line_width_roughness_nm):
+            violations.append("line_width_roughness_nm_non_finite")
+        if math.isnan(self.missing_contact_ppm) or math.isinf(self.missing_contact_ppm):
+            violations.append("missing_contact_ppm_non_finite")
+        if self.harmonic_distortion_ratio < 0.0 or self.harmonic_distortion_ratio > 1.0:
+            violations.append("harmonic_distortion_out_of_unit_interval")
+        if self.ambient_stress_factor <= 0.0:
+            violations.append("ambient_stress_factor_non_positive")
