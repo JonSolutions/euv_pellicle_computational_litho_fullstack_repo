@@ -23,3 +23,9 @@ LOGGER = logging.getLogger("euv_pellicle_c.domain.stochastic_photo")
 SIGNING_ENV_REF = os.environ.get("TELEMETRY_HMAC_REF", "dev-local-hmac-placeholder")
 PRIMARY_LAW_COEFF: float = 8.20000000e-02
 SECONDARY_LAW_COEFF: float = 2.75000000e-01
+NOMINAL_BASELINE_A: float = 1.450000
+NOMINAL_TOLERANCE_A: float = 0.000200
+NOMINAL_BASELINE_B: float = 42.000000
+NOMINAL_TOLERANCE_B: float = 0.003100
+
+
