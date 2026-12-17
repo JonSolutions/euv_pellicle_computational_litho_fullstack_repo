@@ -45,3 +45,4 @@ class PoissonResistAcidGridFrame:
     timestamp_ms: int
     line_width_roughness_nm: float
     missing_contact_ppm: float
+    acid_diffusion_len_nm: float
