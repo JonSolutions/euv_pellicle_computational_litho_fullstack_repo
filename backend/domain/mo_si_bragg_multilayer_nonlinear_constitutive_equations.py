@@ -49,3 +49,13 @@ class FortyBilayerReflectorFrame:
     sraf_printing_margin: float
     harmonic_distortion_ratio: float
     ambient_stress_factor: float
+    redundant_channel_ok: bool = True
+
+    def validate_physical_bounds(self) -> Tuple[bool, List[str]]:
+        violations: List[str] = []
+        if self.timestamp_ms <= 0:
+            violations.append("timestamp_ms_must_be_positive")
+        if math.isnan(self.centroid_wavelength_nm) or math.isinf(self.centroid_wavelength_nm):
+            violations.append("centroid_wavelength_nm_non_finite")
+        if math.isnan(self.shadowing_hv_bias_nm) or math.isinf(self.shadowing_hv_bias_nm):
+            violations.append("shadowing_hv_bias_nm_non_finite")
