@@ -37,3 +37,9 @@ class PoissonResistAcidGridState(str, Enum):
     DEGRADED_FALLBACK = "DEGRADED_FALLBACK"
     INTERLOCK_SCRAM_LATCHED = "INTERLOCK_SCRAM_LATCHED"
 
+
+@dataclass(frozen=True)
+class PoissonResistAcidGridFrame:
+    frame_id: str
+    facility_node: str
+    timestamp_ms: int
