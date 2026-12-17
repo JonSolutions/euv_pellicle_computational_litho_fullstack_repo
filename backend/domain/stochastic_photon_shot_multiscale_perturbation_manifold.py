@@ -16,3 +16,10 @@ import statistics
 import time
 from dataclasses import dataclass, field
 from enum import Enum
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+
+LOGGER = logging.getLogger("euv_pellicle_c.domain.stochastic_photo")
+
+SIGNING_ENV_REF = os.environ.get("TELEMETRY_HMAC_REF", "dev-local-hmac-placeholder")
+PRIMARY_LAW_COEFF: float = 8.20000000e-02
+SECONDARY_LAW_COEFF: float = 2.75000000e-01
