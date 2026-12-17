@@ -16,3 +16,11 @@ import statistics
 import time
 from dataclasses import dataclass, field
 from enum import Enum
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+
+LOGGER = logging.getLogger("euv_pellicle_c.domain.tin_droplet_lpp_")
+
+SIGNING_ENV_REF = os.environ.get("TELEMETRY_HMAC_REF", "dev-local-hmac-placeholder")
+PRIMARY_LAW_COEFF: float = 1.45000000e-02
+SECONDARY_LAW_COEFF: float = 1.35000000e+01
+NOMINAL_BASELINE_A: float = 5.800000
