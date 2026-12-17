@@ -82,3 +82,5 @@ class PoissonResistAcidGridKalmanStateVector:
     consecutive_fault_ticks: int = 0
     regime: PoissonResistAcidGridState = PoissonResistAcidGridState.COLD_STANDBY
 
+    def covariance_trace(self) -> float:
+        return float(sum(max(c, 1e-12) for c in self.covariance_diag))
