@@ -38,3 +38,14 @@ class FortyBilayerReflectorState(str, Enum):
     INTERLOCK_SCRAM_LATCHED = "INTERLOCK_SCRAM_LATCHED"
 
 
+@dataclass(frozen=True)
+class FortyBilayerReflectorFrame:
+    frame_id: str
+    facility_node: str
+    timestamp_ms: int
+    centroid_wavelength_nm: float
+    shadowing_hv_bias_nm: float
+    rms_wavefront_mwaves: float
+    sraf_printing_margin: float
+    harmonic_distortion_ratio: float
+    ambient_stress_factor: float
