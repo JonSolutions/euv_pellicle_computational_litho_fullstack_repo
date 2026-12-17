@@ -43,3 +43,5 @@ class PoissonResistAcidGridFrame:
     frame_id: str
     facility_node: str
     timestamp_ms: int
+    line_width_roughness_nm: float
+    missing_contact_ppm: float
