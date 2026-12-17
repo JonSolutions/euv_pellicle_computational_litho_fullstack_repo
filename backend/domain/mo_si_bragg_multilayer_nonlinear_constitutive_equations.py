@@ -106,3 +106,7 @@ class FortyBilayerReflectorPrimaryEquilibriumSolverM4:
             state_estimate=[13.500000, 0.0, 2.025000, 1.0],
             covariance_diag=[0.000400, 0.000200, 0.000320, 0.01],
         )
+        self._telemetry_window: List[float] = []
+        self._residual_window: List[float] = []
+        self._audit_counter: int = 0
+
